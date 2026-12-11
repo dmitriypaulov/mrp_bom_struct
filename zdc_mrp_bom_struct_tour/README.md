@@ -43,7 +43,11 @@ A guided tour of the BoM structure of
   tour asks for a click or a text, you make it on the highlighted element and
   the tour continues by itself. It checks the result exactly: another
   component chosen in place of the screw does not continue the tour, which
-  takes you back to the field to search the screw again.
+  takes you back to the field to search the screw again. A line left without
+  a structure element (another component, then Enter for a new line) stays
+  highlighted until the screw takes its place or the line is deleted; the
+  bill of materials is saved only once every line has its element, and the
+  order is shown as confirmed only once it is.
 * Or press **Autoplay** to watch the whole tour: the presenter then clicks and
   types with an animated cursor.
 
@@ -79,7 +83,7 @@ not updated afterwards.
 
 | File | Tests | Covers |
 |---|---|---|
-| `tests/test_structure_tour.py` | 5 | reset of the demo chair after a complete tour, every feature present on the demo chair, actions of the tour, suggestion to the managers only, steps (the text to type offers the screw only, its steps are done with this screw only) |
+| `tests/test_structure_tour.py` | 5 | reset of the demo chair after a complete tour, every feature present on the demo chair, actions of the tour, suggestion to the managers only, steps (the text to type offers the screw only, its steps are done with this screw saved and no line left without structure, the end shows the order confirmed only) |
 | `tests/test_structure_tour.py` | 1 | the whole tour in autoplay in a headless Chrome, then the state of the user and of the order (skipped without Chrome and `websocket-client`) |
 
 ```bash

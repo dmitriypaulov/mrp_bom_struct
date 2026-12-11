@@ -119,11 +119,16 @@ class TestStructureTour(StructureTourCommon, TransactionCase):
         found = self.env['product.product'].name_search(fill['value'])
         self.assertEqual([product_id for product_id, _name in found], [self.screw.id])
         self.assertIn(select['text'], self.screw.display_name)
-        # both steps are done with this very screw chosen, never with another product
-        Product = self.env['product.product']
+        # both steps are done with this very screw saved in the line (the tooltip
+        # of its cell, not a text being typed), and no line left without structure
+        saved_screw = f'td[name="product_id"][data-tooltip="{self.screw.display_name}"]'
         for step in (fill, select):
-            self.assertTrue(step['done'], step['title'])
-            self.assertEqual(Product.search([('name', 'ilike', step['done_text'])]), self.screw)
+            self.assertIn(saved_screw, step['done'], step['title'])
+            self.assertIn(':not(:has(.o_zdc_structure_missing))', step['done'], step['title'])
+        # the tour points at a line left without structure (another product chosen)
+        self.assertTrue(fill['selector'].endswith('.o_data_row:has(.o_zdc_structure_missing)'))
+        # the end of the tour shows the order confirmed only once it is
+        self.assertIn('[data-value="confirmed"][aria-checked="true"]', steps[-1]['selector'])
 
 
 @tagged('post_install', '-at_install')

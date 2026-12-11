@@ -211,7 +211,13 @@
         </field>
     </record>
 
-    <!-- 5. New lines are completed by themselves -->
+    <!-- 5. New lines are completed by themselves
+
+         The steps of the screw check the value saved in the line (the tooltip
+         of its cell, not the text being typed) and the structure of the whole
+         list: a line left without structure (another product, then Enter for
+         a new line) keeps the tour on it until the screw takes its place or
+         the line is deleted. -->
     <record id="tour_bom_structure_step_add_line" model="dp.presenter.step">
         <field name="tour_id" ref="tour_bom_structure"/>
         <field name="sequence">180</field>
@@ -227,11 +233,12 @@
         <field name="sequence">190</field>
         <field name="step_type">fill</field>
         <field name="name">Choose the component</field>
-        <field name="selector">.o_field_widget[name="bom_line_ids"] .o_selected_row .o_field_widget[name="product_id"] input</field>
+        <!-- the product of the edited line, or the line left without structure:
+             the screw takes its place, or the line is deleted -->
+        <field name="selector">.o_field_widget[name="bom_line_ids"]:not(:has(.o_zdc_structure_missing)) .o_selected_row .o_field_widget[name="product_id"] input, .o_field_widget[name="bom_line_ids"] .o_data_row:has(.o_zdc_structure_missing)</field>
         <field name="value">Гвинт М6</field>
-        <!-- done when this very screw is chosen (with Enter, or before the step), not another product -->
-        <field name="done_selector">.o_field_widget[name="bom_line_ids"] .o_selected_row .o_field_widget[name="product_id"]:has(.o_external_button)</field>
-        <field name="done_text">Гвинт М6</field>
+        <!-- done when this very screw is chosen (with Enter, or before the step) and no line is left without structure -->
+        <field name="done_selector">.o_field_widget[name="bom_line_ids"]:not(:has(.o_zdc_structure_missing)) td[name="product_id"][data-tooltip="Гвинт М6×20"]</field>
         <field name="content" type="html">
             <p>Search the screw by its name and size.</p>
         </field>
@@ -243,8 +250,7 @@
         <field name="name">Select it</field>
         <field name="selector">.o-autocomplete--dropdown-menu .o-autocomplete--dropdown-item</field>
         <field name="text_filter">М6×20</field>
-        <field name="done_selector">.o_field_widget[name="bom_line_ids"] .o_selected_row .o_field_widget[name="product_id"]:has(.o_external_button)</field>
-        <field name="done_text">М6×20</field>
+        <field name="done_selector">.o_field_widget[name="bom_line_ids"]:not(:has(.o_zdc_structure_missing)) td[name="product_id"][data-tooltip="Гвинт М6×20"]</field>
         <field name="content" type="html">
             <p>Select the screw in the list.</p>
         </field>
@@ -254,10 +260,9 @@
         <field name="sequence">210</field>
         <field name="step_type">info</field>
         <field name="name">Filled in for you</field>
-        <!-- the line of this very screw, once its structure is set: with another
-             product (changed with the keyboard), the tour goes back to the choice -->
-        <field name="selector">.o_field_widget[name="bom_line_ids"] .o_selected_row:not(:has(.o_zdc_structure_missing))</field>
-        <field name="text_filter">М6×20</field>
+        <!-- the line of this very screw, every line with its structure: with
+             another product (changed with the keyboard), the tour goes back to the choice -->
+        <field name="selector">.o_field_widget[name="bom_line_ids"]:not(:has(.o_zdc_structure_missing)) .o_data_row:has(td[name="product_id"][data-tooltip="Гвинт М6×20"])</field>
         <field name="content" type="html">
             <p>The structure element was set by itself, from the other bills of materials using this screw.</p>
         </field>
@@ -267,9 +272,10 @@
         <field name="sequence">220</field>
         <field name="step_type">click</field>
         <field name="name">Save</field>
-        <field name="selector">.o_form_button_save</field>
+        <!-- never with a line left without structure: the tour goes back to it -->
+        <field name="selector">.o_form_view:not(:has(.o_zdc_structure_missing)) .o_form_button_save</field>
         <!-- saved another way (keyboard): the save button is hidden -->
-        <field name="done_selector">.o_form_status_indicator:has(&gt; .o_form_status_indicator_buttons.invisible)</field>
+        <field name="done_selector">.o_form_view:not(:has(.o_zdc_structure_missing)) .o_form_status_indicator:has(&gt; .o_form_status_indicator_buttons.invisible)</field>
         <field name="content" type="html">
             <p>Save the bill of materials.</p>
         </field>
@@ -331,7 +337,8 @@
         <field name="sequence">270</field>
         <field name="step_type">info</field>
         <field name="name">Confirmed</field>
-        <field name="selector">.o_form_view .o_field_widget[name="move_raw_ids"]</field>
+        <!-- only once the order really is confirmed -->
+        <field name="selector">.o_form_view:has(.o_statusbar_status [data-value="confirmed"][aria-checked="true"]) .o_field_widget[name="move_raw_ids"]</field>
         <field name="content" type="html">
             <p>The order is confirmed, and each component shows its structure element here too.</p>
         </field>

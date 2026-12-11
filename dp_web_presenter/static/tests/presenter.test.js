@@ -289,6 +289,24 @@ test("in autoplay, the presenter types and clicks with an animated cursor", asyn
     expect(".o_dp_presenter_counter").toHaveText("3 / 3");
 });
 
+test("in autoplay, a field without input yet (a cell of a list) is clicked before typing", async () => {
+    await mountPlayer([{ type: "fill", title: "Type", selector: ".o_test_cell", value: "Screw" }, { title: "The end" }], {
+        autoplay: true,
+    });
+    // a cell showing its value, editable once clicked
+    queryOne(".o_test_page").insertAdjacentHTML("beforeend", `<div class="o_test_cell">Frame</div>`);
+    const cell = queryOne(".o_test_cell");
+    cell.addEventListener("click", () => {
+        expect.step("cell clicked");
+        cell.innerHTML = `<input class="o_test_cell_input" value="Frame"/>`;
+    });
+
+    await runFor(5000);
+    expect.verifySteps(["cell clicked"]);
+    expect(".o_test_cell_input").toHaveValue("Screw");
+    expect(".o_dp_presenter_title").toHaveText("The end");
+});
+
 test("the spotlight closes when its element is gone, the card stays in place", async () => {
     await mountPlayer([{ title: "The button", selector: ".o_test_new", position: "bottom" }, { title: "After" }]);
     expect(".o_dp_presenter_hole").toHaveCount(1);

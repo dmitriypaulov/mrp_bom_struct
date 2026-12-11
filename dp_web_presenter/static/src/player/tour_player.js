@@ -571,14 +571,17 @@ export class TourPlayer extends Component {
             return;
         }
         if (step.type === "fill") {
-            await typeText(el, step.value);
-        } else {
-            this.state.cursor.clicking = true;
-            simulateClick(el);
-            await delay(250);
-            if (this.state.cursor) {
-                this.state.cursor.clicking = false;
+            const field = this.getInput(el) ? el : await this.openField(el, token);
+            if (token !== this.token) {
+                return;
             }
+            if (!field) {
+                this.state.phase = "missing";
+                return;
+            }
+            await typeText(field, step.value);
+        } else {
+            await this.clickWithCursor(el);
         }
         await delay(450);
         if (token === this.token) {
@@ -586,12 +589,45 @@ export class TourPlayer extends Component {
         }
     }
 
-    async moveCursorTo(el) {
+    /** Click where the cursor points (not the center: on a list line, its first cell). */
+    async clickWithCursor(el) {
+        this.state.cursor.clicking = true;
+        simulateClick(el, this.getCursorPoint(el));
+        await delay(250);
+        if (this.state.cursor) {
+            this.state.cursor.clicking = false;
+        }
+    }
+
+    /**
+     * The element of a "fill" step has no input yet, e.g. a cell of a list
+     * line, editable once clicked: click it, then wait for its input.
+     *
+     * @returns {Promise<HTMLElement|null>} the element of the step, with its input
+     */
+    async openField(el, token) {
+        const step = this.step;
+        await this.clickWithCursor(el);
+        return waitFor(
+            () => {
+                const found = findElement(step.selector, step.text);
+                return this.getInput(found) ? found : null;
+            },
+            { timeout: 2000, isCancelled: () => token !== this.token }
+        );
+    }
+
+    /** Where the cursor points on an element: its center, or its beginning when it is large. */
+    getCursorPoint(el) {
         const rect = el.getBoundingClientRect();
-        const target = {
+        return {
             x: rect.left + Math.min(rect.width / 2, 48),
             y: rect.top + Math.min(rect.height / 2, 24),
         };
+    }
+
+    async moveCursorTo(el) {
+        const target = this.getCursorPoint(el);
         if (!this.state.cursor) {
             const start = this.primaryRef.el?.getBoundingClientRect();
             this.state.cursor = {

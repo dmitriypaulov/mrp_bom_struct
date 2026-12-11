@@ -121,8 +121,8 @@ Settings > Technical > User Interface > Guided Tours, in debug mode).
 | Type | What happens |
 |---|---|
 | Explain | the card explains the element (or the page when no element is set); the user continues with Next |
-| Click the Element | the user clicks the element to continue; in autoplay, the presenter moves the cursor to it and clicks |
-| Type a Text | the user types the text in the input to continue; in autoplay, the presenter types it, one character after the other |
+| Click the Element | the user clicks the element to continue; in autoplay, the presenter moves the cursor to it and clicks there |
+| Type a Text | the user types the text in the input to continue; in autoplay, the presenter types it, one character after the other (an element without input yet, such as the line of a list, is clicked first to edit it) |
 | Open an Action | a window, client or server action is opened; not counted as a step for the user |
 
   A step can be limited to the elements **containing a text** (the text of
@@ -133,8 +133,12 @@ Settings > Technical > User Interface > Guided Tours, in debug mode).
   **Done When Displayed** and **Done When Containing** describe the result of
   a Click or Type step: an element, and the exact value it must show. For
   example `.o_field_widget[name="product_id"]:has(.o_external_button)`
-  containing `М6×20` (the screw of the BoM tour): the field shows a chosen
-  product, and it is this one.
+  containing `М6×20`: the field shows a chosen product (the button opening
+  it is there once a value is chosen, not while a text is typed), and it is
+  this one. In the lines of a list, the cell also keeps the saved value in
+  its tooltip: the BoM tour waits for
+  `td[name="product_id"][data-tooltip="Гвинт М6×20"]`, whether the line is
+  edited or not.
   When the result is displayed, the step is done, whether the user did it
   with the keyboard, before the step, or as asked.
 
@@ -249,7 +253,8 @@ user navigates.
 * `prompt/`, `tours_dialog/`, `picker/`: the suggestion card, the dialog and
   the element picker.
 * `core/dom_utils.js`: finding and waiting for elements, simulating clicks
-  (pointer, mouse and click events) and typing (native value setter and
+  (pointer, mouse and click events, sent to the innermost element at the
+  point of the cursor, as a real click) and typing (native value setter and
   `input` events, so the Owl components and autocompletes react), and the
   selector builder of the picker.
 
@@ -271,12 +276,13 @@ In Git Bash on Windows, prefix the command with `MSYS_NO_PATHCONV=1`.
 
 ### Web client tests
 
-[static/tests/presenter.test.js](static/tests/presenter.test.js) contains 17
+[static/tests/presenter.test.js](static/tests/presenter.test.js) contains 18
 Hoot tests: element search (texts and input values) and selector builder,
 suggestion card, player (explanations, keyboard, clicks and texts of the user,
-autoplay with the animated cursor, action steps, spotlight of a vanished or
-changed element, results checked with their exact value, going back when the
-user went another way, missing and optional elements, Esc), element picker,
+autoplay with the animated cursor, a list cell clicked before typing in it,
+action steps, spotlight of a vanished or changed element, results checked
+with their exact value, going back when the user went another way, missing
+and optional elements, Esc), element picker,
 and the service in a mocked web client (suggestion at the right place only,
 accepted tour played to the end, no repetition after leaving the page).
 

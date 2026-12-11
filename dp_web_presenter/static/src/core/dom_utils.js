@@ -139,9 +139,17 @@ function getCenter(el) {
 
 const FOCUSABLE = "a[href], button, input, select, textarea, [tabindex]:not([tabindex='-1'])";
 
-/** Full sequence of events of a mouse click, so the components react as usual. */
-export function simulateClick(el) {
-    const { x, y } = getCenter(el);
+/**
+ * Full sequence of events of a mouse click, so the components react as usual.
+ *
+ * @param {HTMLElement} el
+ * @param {{x: number, y: number}} [point] where the click happens, the center
+ *      of the element by default: as for a real click, the events go to the
+ *      innermost element there (e.g. the cell of a clicked list line)
+ */
+export function simulateClick(el, point = getCenter(el)) {
+    const { x, y } = point;
+    const target = document.elementsFromPoint(x, y).find((node) => el.contains(node)) || el;
     const init = {
         bubbles: true,
         cancelable: true,
@@ -152,12 +160,12 @@ export function simulateClick(el) {
         clientY: y,
     };
     const pointer = { ...init, pointerId: 1, pointerType: "mouse", isPrimary: true };
-    el.dispatchEvent(new PointerEvent("pointerdown", pointer));
-    el.dispatchEvent(new MouseEvent("mousedown", init));
-    el.closest(FOCUSABLE)?.focus();
-    el.dispatchEvent(new PointerEvent("pointerup", pointer));
-    el.dispatchEvent(new MouseEvent("mouseup", init));
-    el.dispatchEvent(new MouseEvent("click", init));
+    target.dispatchEvent(new PointerEvent("pointerdown", pointer));
+    target.dispatchEvent(new MouseEvent("mousedown", init));
+    target.closest(FOCUSABLE)?.focus();
+    target.dispatchEvent(new PointerEvent("pointerup", pointer));
+    target.dispatchEvent(new MouseEvent("mouseup", init));
+    target.dispatchEvent(new MouseEvent("click", init));
 }
 
 function setNativeValue(input, value) {
@@ -166,13 +174,20 @@ function setNativeValue(input, value) {
 }
 
 /**
- * Type a text in the input (or in the first input inside the element) one
- * character after the other, like a user. Autocomplete inputs only receive
- * "input" events, so their dropdown opens; other inputs are committed with
- * a "change" event.
+ * Type a text in the input, one character after the other, like a user.
+ * Autocomplete inputs only receive "input" events, so their dropdown opens;
+ * other inputs are committed with a "change" event.
+ *
+ * @param {HTMLElement} el the input, or an element containing it: its input
+ *      having the focus (the field a click opened), else its first one
  */
 export async function typeText(el, text, { charDelay = 70 } = {}) {
-    const input = el.matches("input, textarea") ? el : el.querySelector("input, textarea");
+    const focused = document.activeElement;
+    const input = el.matches("input, textarea")
+        ? el
+        : el.contains(focused) && focused.matches("input, textarea")
+          ? focused
+          : el.querySelector("input, textarea");
     if (!input) {
         return;
     }
