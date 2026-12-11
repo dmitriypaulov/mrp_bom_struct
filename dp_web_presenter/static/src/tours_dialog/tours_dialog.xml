@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="dp_web_presenter.ToursDialog">
+        <Dialog title.translate="Guided Tours" size="'md'" contentClass="'o_dp_presenter_tours_dialog'">
+            <div t-if="state.suggestionsHidden" class="alert alert-info d-flex gap-2" role="status">
+                <i class="fa fa-info-circle mt-1"/>
+                <span>Tours are not suggested automatically in this database. You can start them here.</span>
+            </div>
+            <p t-if="!state.tours.length" class="text-muted mb-0">No guided tour is available for you yet.</p>
+            <ul t-else="" class="list-group list-group-flush">
+                <li t-foreach="state.tours" t-as="tour" t-key="tour.id"
+                    class="list-group-item d-flex align-items-center gap-3 px-0 o_dp_presenter_tours_item">
+                    <div class="o_dp_presenter_prompt_icon flex-shrink-0" aria-hidden="true">
+                        <t t-call="dp_web_presenter.CompassIcon"/>
+                    </div>
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="fw-bold" t-esc="tour.name"/>
+                        <div t-if="tour.description" class="text-muted small" t-esc="tour.description"/>
+                        <div class="small mt-1 d-flex flex-wrap gap-2 align-items-center">
+                            <span t-if="tour.done_date" class="badge rounded-pill text-bg-success">
+                                <i class="fa fa-check me-1"/>Completed on <t t-esc="formatDate(tour.done_date)"/>
+                            </span>
+                            <span t-else="" class="badge rounded-pill text-bg-light">Not taken yet</span>
+                            <span class="text-muted" t-esc="stepsLabel(tour)"/>
+                            <a t-if="tour.never_ask" href="#" class="o_dp_presenter_suggest_again"
+                               t-on-click.prevent="() => this.suggestAgain(tour)">Suggest it again</a>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-sm flex-shrink-0" t-on-click="() => this.start(tour)">
+                        <i class="fa fa-play me-1"/>
+                        <t t-if="tour.done_date">Take Again</t>
+                        <t t-else="">Start</t>
+                    </button>
+                </li>
+            </ul>
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

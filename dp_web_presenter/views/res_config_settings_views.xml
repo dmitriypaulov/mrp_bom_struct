@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.dp.web.presenter</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='languages']" position="after">
+                <div id="dp_presenter">
+                    <block title="Guided Tours" name="dp_presenter_setting_container">
+                        <setting id="dp_presenter_hide_suggestions_setting"
+                                 help="Do not suggest guided tours. Users can still start them from the user menu.">
+                            <field name="dp_presenter_hide_suggestions"/>
+                            <div class="mt8">
+                                <button name="%(dp_web_presenter.action_presenter_tour)d" icon="oi-arrow-right"
+                                        type="action" string="Manage Tours" class="btn-link"/>
+                            </div>
+                        </setting>
+                    </block>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

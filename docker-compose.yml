@@ -1,0 +1,42 @@
+# Local Odoo 19.0 Community environment for the zdc_mrp_bom_struct,
+# dp_web_presenter and zdc_mrp_bom_struct_tour modules.
+#
+#   docker compose up -d                      # start Odoo on http://localhost:8069
+#   docker compose run --rm odoo odoo -d bom_demo -i zdc_mrp_bom_struct,dp_web_presenter --with-demo --stop-after-init
+#
+# The module folders are mounted into the official image's extra addons path,
+# so no file of the Odoo core is touched.
+name: zdc-mrp-bom-struct
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  odoo:
+    image: odoo:19.0
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8069:8069"
+    volumes:
+      - ./zdc_mrp_bom_struct:/mnt/extra-addons/zdc_mrp_bom_struct
+      - ./dp_web_presenter:/mnt/extra-addons/dp_web_presenter
+      - ./zdc_mrp_bom_struct_tour:/mnt/extra-addons/zdc_mrp_bom_struct_tour
+      - ./docker/odoo.conf:/etc/odoo/odoo.conf:ro
+      - odoo-data:/var/lib/odoo
+
+volumes:
+  db-data:
+  odoo-data:

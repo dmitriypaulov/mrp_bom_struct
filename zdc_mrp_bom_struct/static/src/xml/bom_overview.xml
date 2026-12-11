@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- "Structure" column of the BoM Overview. Every row receives
+         `show_structure` from the server to keep the cells aligned. -->
+    <t t-inherit="mrp.BomOverviewTable" t-inherit-mode="extension">
+        <!-- Cost of the product split by structure element, next to its name -->
+        <xpath expr="//div[hasclass('me-auto')]/.." position="attributes">
+            <attribute name="class" add="flex-wrap gap-4" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('me-auto')]" position="after">
+            <t t-set="structureCosts" t-value="data.structure_costs"/>
+            <div t-if="structureCosts" class="o_zdc_structure_costs card">
+                <div class="card-body">
+                    <div class="d-flex align-items-baseline gap-3 mb-2">
+                        <h5 class="card-title mb-0 me-auto">Cost by Structure</h5>
+                        <span class="o_zdc_structure_costs_total fw-bold" t-esc="formatMonetary(structureCosts.total)"/>
+                    </div>
+                    <div class="o_zdc_structure_bar_track mb-3" role="presentation">
+                        <div t-foreach="structureCosts.rows" t-as="row" t-key="row.key"
+                             t-attf-class="o_zdc_structure_bar_segment o_zdc_structure_segment_{{ row.kind }} {{ row.kind === 'element' ? 'o_zdc_structure_color_' + (row.color or 0) : '' }}"
+                             t-att-style="'flex-grow: ' + row.share"
+                             t-att-data-tooltip="row.name + ' — ' + formatMonetary(row.cost) + ' (' + row.percent + '%)'"/>
+                    </div>
+                    <div t-foreach="structureCosts.rows" t-as="row" t-key="row.key"
+                         class="o_zdc_structure_costs_row" t-attf-class="o_zdc_structure_costs_row_{{ row.kind }}">
+                        <span class="d-flex align-items-center gap-2 min-w-0">
+                            <span t-attf-class="o_zdc_structure_costs_dot o_zdc_structure_segment_{{ row.kind }} {{ row.kind === 'element' ? 'o_zdc_structure_color_' + (row.color or 0) : '' }}"/>
+                            <span class="text-truncate" t-att-title="row.name" t-esc="row.name"/>
+                        </span>
+                        <span class="text-end" t-esc="formatMonetary(row.cost)"/>
+                        <span class="o_zdc_structure_costs_share text-end text-muted">
+                            <t t-if="row.share and row.percent === 0">&lt;1%</t>
+                            <t t-else=""><t t-esc="row.percent"/>%</t>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//th[@name='th_mrp_bom_h']" position="after">
+            <th t-if="data.show_structure" name="th_zdc_structure">Structure</th>
+        </xpath>
+        <xpath expr="//td[@name='td_mrp_bom_f']" position="after">
+            <td t-if="data.show_structure"/>
+        </xpath>
+        <xpath expr="//td[@name='td_mrp_bom_b']" position="after">
+            <td t-if="data.show_structure"/>
+        </xpath>
+    </t>
+
+    <t t-inherit="mrp.BomOverviewLine" t-inherit-mode="extension">
+        <xpath expr="//td[@name='td_mrp_bom']" position="after">
+            <td t-if="data.show_structure" name="td_zdc_structure">
+                <span t-if="data.structure_name"
+                      t-attf-class="o_tag o_badge badge rounded-pill o_tag_color_{{ data.structure_color or 0 }}"
+                      t-esc="data.structure_name"/>
+                <span t-elif="data.structure_missing" class="badge rounded-pill text-bg-danger">
+                    <i class="fa fa-exclamation-circle me-1" role="img" aria-hidden="true"/>Not set
+                </span>
+            </td>
+        </xpath>
+    </t>
+
+    <t t-inherit="mrp.BomOverviewSpecialLine" t-inherit-mode="extension">
+        <xpath expr="//td[@name='td_mrp_bom']" position="after">
+            <td t-if="data.show_structure"/>
+        </xpath>
+    </t>
+
+</templates>

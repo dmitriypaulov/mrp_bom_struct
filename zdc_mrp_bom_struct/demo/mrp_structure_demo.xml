@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Structure elements. "Metal parts" and "Consumables" are shared by both
+         product groups: one record each, linked twice. -->
+    <record id="structure_element_metal" model="mrp.structure.element">
+        <field name="name">Металеві вироби</field>
+        <field name="color">4</field>
+    </record>
+    <record id="structure_element_plastic" model="mrp.structure.element">
+        <field name="name">Пластикові вироби</field>
+        <field name="color">2</field>
+    </record>
+    <record id="structure_element_upholstery" model="mrp.structure.element">
+        <field name="name">Оббивка</field>
+        <field name="color">9</field>
+    </record>
+    <record id="structure_element_consumables" model="mrp.structure.element">
+        <field name="name">Розхідні матеріали</field>
+        <field name="color">7</field>
+    </record>
+    <record id="structure_element_wood" model="mrp.structure.element">
+        <field name="name">Дерев'яні вироби</field>
+        <field name="color">3</field>
+    </record>
+
+    <!-- Product groups -->
+    <record id="structure_product_office_chair" model="mrp.structure.product">
+        <field name="name">Стілець офісний</field>
+        <field name="sequence">10</field>
+        <field name="color">1</field>
+        <field name="element_ids" eval="[Command.set([
+            ref('structure_element_metal'),
+            ref('structure_element_plastic'),
+            ref('structure_element_upholstery'),
+            ref('structure_element_consumables'),
+        ])]"/>
+    </record>
+    <record id="structure_product_desk" model="mrp.structure.product">
+        <field name="name">Стіл письмовий</field>
+        <field name="sequence">20</field>
+        <field name="color">10</field>
+        <field name="element_ids" eval="[Command.set([
+            ref('structure_element_metal'),
+            ref('structure_element_wood'),
+            ref('structure_element_consumables'),
+        ])]"/>
+    </record>
+
+    <!-- A ready-made BoM to explore the feature: the last line has no
+         structure on purpose, it is highlighted and listed in the banner. -->
+    <record id="product_office_chair_comfort" model="product.template">
+        <field name="name">Стілець офісний «Комфорт»</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">3490.0</field>
+        <field name="use_bom_structure" eval="True"/>
+    </record>
+    <record id="product_chair_frame" model="product.product">
+        <field name="name">Каркас стільця сталевий</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="standard_price">620.0</field>
+    </record>
+    <record id="product_chair_base" model="product.product">
+        <field name="name">Хрестовина пластикова</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="standard_price">340.0</field>
+    </record>
+    <record id="product_chair_fabric" model="product.product">
+        <field name="name">Тканина оббивна</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="standard_price">180.0</field>
+    </record>
+    <record id="product_chair_screw" model="product.product">
+        <field name="name">Гвинт М6×20</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="standard_price">1.5</field>
+    </record>
+    <record id="product_chair_gas_lift" model="product.product">
+        <field name="name">Газліфт</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="standard_price">290.0</field>
+    </record>
+
+    <record id="bom_office_chair_comfort" model="mrp.bom">
+        <field name="product_tmpl_id" ref="product_office_chair_comfort"/>
+        <field name="product_qty">1</field>
+        <field name="type">normal</field>
+        <field name="use_structure" eval="True"/>
+        <field name="structure_product_id" ref="structure_product_office_chair"/>
+    </record>
+    <record id="bom_office_chair_comfort_line_frame" model="mrp.bom.line">
+        <field name="bom_id" ref="bom_office_chair_comfort"/>
+        <field name="sequence">1</field>
+        <field name="product_id" ref="product_chair_frame"/>
+        <field name="product_qty">1</field>
+        <field name="structure_id" ref="structure_element_metal"/>
+    </record>
+    <record id="bom_office_chair_comfort_line_base" model="mrp.bom.line">
+        <field name="bom_id" ref="bom_office_chair_comfort"/>
+        <field name="sequence">2</field>
+        <field name="product_id" ref="product_chair_base"/>
+        <field name="product_qty">1</field>
+        <field name="structure_id" ref="structure_element_plastic"/>
+    </record>
+    <record id="bom_office_chair_comfort_line_fabric" model="mrp.bom.line">
+        <field name="bom_id" ref="bom_office_chair_comfort"/>
+        <field name="sequence">3</field>
+        <field name="product_id" ref="product_chair_fabric"/>
+        <field name="product_qty">1.5</field>
+        <field name="structure_id" ref="structure_element_upholstery"/>
+    </record>
+    <record id="bom_office_chair_comfort_line_screw" model="mrp.bom.line">
+        <field name="bom_id" ref="bom_office_chair_comfort"/>
+        <field name="sequence">4</field>
+        <field name="product_id" ref="product_chair_screw"/>
+        <field name="product_qty">12</field>
+        <field name="structure_id" ref="structure_element_consumables"/>
+    </record>
+    <record id="bom_office_chair_comfort_line_gas_lift" model="mrp.bom.line">
+        <field name="bom_id" ref="bom_office_chair_comfort"/>
+        <field name="sequence">5</field>
+        <field name="product_id" ref="product_chair_gas_lift"/>
+        <field name="product_qty">1</field>
+    </record>
+
+    <!-- A second chair sharing most components, with a complete structure:
+         it gives the history used to suggest the missing value above. -->
+    <record id="product_office_chair_operator" model="product.template">
+        <field name="name">Стілець офісний «Оператор»</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">2190.0</field>
+        <field name="use_bom_structure" eval="True"/>
+    </record>
+    <record id="bom_office_chair_operator" model="mrp.bom">
+        <field name="product_tmpl_id" ref="product_office_chair_operator"/>
+        <field name="product_qty">1</field>
+        <field name="type">normal</field>
+        <field name="use_structure" eval="True"/>
+        <field name="structure_product_id" ref="structure_product_office_chair"/>
+    </record>
+    <record id="bom_office_chair_operator_line_frame" model="mrp.bom.line">
+        <field name="bom_id" ref="bom_office_chair_operator"/>
+        <field name="sequence">1</field>
+        <field name="product_id" ref="product_chair_frame"/>
+        <field name="product_qty">1</field>
+        <field name="structure_id" ref="structure_element_metal"/>
+    </record>
+    <record id="bom_office_chair_operator_line_base" model="mrp.bom.line">
+        <field name="bom_id" ref="bom_office_chair_operator"/>
+        <field name="sequence">2</field>
+        <field name="product_id" ref="product_chair_base"/>
+        <field name="product_qty">1</field>
+        <field name="structure_id" ref="structure_element_plastic"/>
+    </record>
+    <record id="bom_office_chair_operator_line_gas_lift" model="mrp.bom.line">
+        <field name="bom_id" ref="bom_office_chair_operator"/>
+        <field name="sequence">3</field>
+        <field name="product_id" ref="product_chair_gas_lift"/>
+        <field name="product_qty">1</field>
+        <field name="structure_id" ref="structure_element_metal"/>
+    </record>
+    <record id="bom_office_chair_operator_line_screw" model="mrp.bom.line">
+        <field name="bom_id" ref="bom_office_chair_operator"/>
+        <field name="sequence">4</field>
+        <field name="product_id" ref="product_chair_screw"/>
+        <field name="product_qty">8</field>
+        <field name="structure_id" ref="structure_element_consumables"/>
+    </record>
+</odoo>

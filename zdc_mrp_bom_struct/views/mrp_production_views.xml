@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_view_inherit_structure" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.zdc_mrp_bom_struct</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='bom_id']" position="after">
+                <field name="structure_enabled" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='move_raw_ids']/list/field[@name='product_id']" position="after">
+                <field name="structure_color" column_invisible="True"/>
+                <field name="structure_id" optional="show" readonly="1"
+                       widget="zdc_structure_line_many2one"
+                       options="{'no_open': True, 'color_field': 'structure_color'}"
+                       column_invisible="not parent.structure_enabled"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_presenter_step_form" model="ir.ui.view">
+        <field name="name">dp.presenter.step.form</field>
+        <field name="model">dp.presenter.step</field>
+        <field name="arch" type="xml">
+            <form string="Step">
+                <group>
+                    <group name="what">
+                        <field name="step_type" widget="radio"/>
+                        <field name="name" placeholder="e.g. Completion of the structure"/>
+                    </group>
+                    <group name="where" invisible="step_type == 'action'">
+                        <field name="selector" required="step_type in ('click', 'fill')"
+                               placeholder=".o_form_view .o_field_widget[name='partner_id']"/>
+                        <field name="text_filter"/>
+                        <field name="value" invisible="step_type != 'fill'" required="step_type == 'fill'"/>
+                        <field name="done_selector" invisible="step_type not in ('click', 'fill')"/>
+                        <field name="done_text" invisible="step_type not in ('click', 'fill') or not done_selector"/>
+                        <field name="position"/>
+                        <field name="optional"/>
+                    </group>
+                    <group name="action" invisible="step_type != 'action'">
+                        <field name="action_id" required="step_type == 'action'" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <field name="content" invisible="step_type == 'action'"
+                       placeholder="What the user sees here, and why it matters..."/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_presenter_tour_form" model="ir.ui.view">
+        <field name="name">dp.presenter.tour.form</field>
+        <field name="model">dp.presenter.tour</field>
+        <field name="arch" type="xml">
+            <form string="Guided Tour">
+                <header>
+                    <button name="action_preview" type="object" string="Preview" icon="fa-play"
+                            class="btn-primary" invisible="not step_count"/>
+                    <button name="action_reset_suggestions" type="object" string="Suggest Again to Everyone"
+                            invisible="not id"
+                            confirm="Forget the answers of every user? The tour will be suggested to everyone again."/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_user_states" type="object" class="oe_stat_button" icon="fa-users">
+                            <field name="completed_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="step_count" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Discover the bills of materials"/></h1>
+                    </div>
+                    <field name="description" placeholder="What the user learns with this tour..."/>
+                    <group>
+                        <group string="Suggest the Tour" name="suggestion">
+                            <field name="trigger_action_id" options="{'no_create': True}"/>
+                            <field name="trigger_model_id" options="{'no_create': True}"/>
+                            <field name="trigger_view_type"/>
+                            <field name="trigger_selector"/>
+                            <label for="suggest_interval"/>
+                            <div class="o_row">
+                                <field name="suggest_interval" class="oe_inline" style="max-width: 5rem;"/>
+                                <span>days</span>
+                            </div>
+                        </group>
+                        <group string="Start" name="start">
+                            <field name="start_action_id" options="{'no_create': True}"/>
+                            <field name="group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Steps" name="steps">
+                            <field name="step_ids" context="{'form_view_ref': 'dp_web_presenter.view_presenter_step_form'}">
+                                <list string="Steps">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="step_type" widget="badge"
+                                           decoration-info="step_type == 'info'"
+                                           decoration-warning="step_type == 'click'"
+                                           decoration-success="step_type == 'fill'"/>
+                                    <field name="name"/>
+                                    <field name="selector" optional="show"/>
+                                    <field name="text_filter" optional="hide"/>
+                                    <field name="done_selector" optional="hide"/>
+                                    <field name="done_text" optional="hide"/>
+                                    <field name="action_id" optional="hide"/>
+                                    <field name="optional" optional="hide"/>
+                                    <button name="action_pick_element" type="object" icon="fa-crosshairs"
+                                            title="Pick the element on the page"
+                                            invisible="step_type == 'action'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Final Message" name="finish">
+                            <field name="finish_message"
+                                   placeholder="Shown with a rainbow when the user completes the tour"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_presenter_tour_list" model="ir.ui.view">
+        <field name="name">dp.presenter.tour.list</field>
+        <field name="model">dp.presenter.tour</field>
+        <field name="arch" type="xml">
+            <list string="Guided Tours">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="trigger_action_id" optional="show"/>
+                <field name="trigger_model_id" optional="hide"/>
+                <field name="trigger_view_type" optional="show"/>
+                <field name="step_count" string="Steps"/>
+                <field name="completed_count"/>
+                <field name="suggest_interval" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_presenter_tour_search" model="ir.ui.view">
+        <field name="name">dp.presenter.tour.search</field>
+        <field name="model">dp.presenter.tour</field>
+        <field name="arch" type="xml">
+            <search string="Guided Tours">
+                <field name="name"/>
+                <field name="trigger_model_id"/>
+                <filter name="filter_suggested" string="Suggested"
+                        domain="['|', ('trigger_action_id', '!=', False), ('trigger_model_id', '!=', False)]"/>
+                <separator/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_presenter_tour" model="ir.actions.act_window">
+        <field name="name">Guided Tours</field>
+        <field name="res_model">dp.presenter.tour</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a guided tour</p>
+            <p>
+                A tour highlights the elements of a page one after the other and
+                explains them; with autoplay, it even clicks and types by itself. It is
+                suggested to the users when they reach the right place.
+            </p>
+        </field>
+    </record>
+
+    <record id="view_presenter_tour_user_list" model="ir.ui.view">
+        <field name="name">dp.presenter.tour.user.list</field>
+        <field name="model">dp.presenter.tour.user</field>
+        <field name="arch" type="xml">
+            <list string="Answers of the Users" create="0" edit="0">
+                <field name="tour_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="done_date"/>
+                <field name="done_count"/>
+                <field name="postponed_until"/>
+                <field name="never_ask"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_presenter_tour_user_search" model="ir.ui.view">
+        <field name="name">dp.presenter.tour.user.search</field>
+        <field name="model">dp.presenter.tour.user</field>
+        <field name="arch" type="xml">
+            <search string="Answers of the Users">
+                <field name="tour_id"/>
+                <field name="user_id"/>
+                <filter name="filter_completed" string="Completed" domain="[('done_date', '!=', False)]"/>
+                <filter name="filter_never_ask" string="Don't Ask Again" domain="[('never_ask', '=', True)]"/>
+                <group>
+                    <filter name="group_tour" string="Tour" context="{'group_by': 'tour_id'}"/>
+                    <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_presenter_tour_user" model="ir.actions.act_window">
+        <field name="name">Answers of the Users</field>
+        <field name="res_model">dp.presenter.tour.user</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_presenter_tour" name="Guided Tours" parent="base.next_id_2"
+              action="action_presenter_tour" sequence="40"/>
+</odoo>

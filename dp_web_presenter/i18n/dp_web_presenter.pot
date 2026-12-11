@@ -1,0 +1,830 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dp_web_presenter
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260926\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 23:47+0000\n"
+"PO-Revision-Date: 2026-12-10 23:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/picker/element_picker.js:0
+msgid "%(count)s elements"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_step_form
+msgid ".o_form_view .o_field_widget[name='partner_id']"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/picker/element_picker.js:0
+msgid "1 element"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-python
+#: code:addons/dp_web_presenter/models/presenter_tour.py:0
+msgid "<p><b>Well done!</b> You completed the tour.</p>"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_form
+msgid "<span>days</span>"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.actions.act_window,help:dp_web_presenter.action_presenter_tour
+msgid ""
+"A tour highlights the elements of a page one after the other and\n"
+"                explains them; with autoplay, it even clicks and types by itself. It is\n"
+"                suggested to the users when they reach the right place."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.constraint,message:dp_web_presenter.constraint_dp_presenter_tour_user_tour_user_uniq
+msgid "A user has a single state per tour."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_step__position__top
+msgid "Above"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__action_id
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__trigger_action_id
+msgid "Action"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__active
+msgid "Active"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_tour__trigger_view_type__activity
+msgid "Activity"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.actions.act_window,name:dp_web_presenter.action_presenter_tour_user
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_user_list
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_user_search
+msgid "Answers of the Users"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_form
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_search
+msgid "Archived"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_step__position__auto
+msgid "Automatic"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/player/tour_player.xml:0
+msgid "Autoplay"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_step__position__bottom
+msgid "Below"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,help:dp_web_presenter.field_dp_presenter_step__done_selector
+msgid ""
+"CSS selector of an element showing the result of the step, for example the "
+"field with the chosen value. When it is displayed, the step is done: "
+"completed when the user did it another way (with the keyboard...), skipped "
+"when it was done before."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,help:dp_web_presenter.field_dp_presenter_tour__trigger_selector
+msgid ""
+"CSS selector of an element that must be displayed for the tour to be "
+"suggested."
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/picker/element_picker.xml:0
+msgid "CSS selector of the element"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,help:dp_web_presenter.field_dp_presenter_step__selector
+msgid ""
+"CSS selector of the element. When several elements match, the first visible "
+"one is used."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_tour__trigger_view_type__calendar
+msgid "Calendar"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/picker/element_picker.xml:0
+msgid "Cancel"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__position
+msgid "Card Position"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_step__step_type__click
+msgid "Click the Element"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/picker/element_picker.js:0
+msgid "Click the element of the step. Esc stops selecting."
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/player/tour_player.xml:0
+msgid "Click the highlighted element to continue."
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/tours_dialog/tours_dialog.xml:0
+msgid "Close"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_user_search
+msgid "Completed"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__completed_count
+msgid "Completed By"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/tours_dialog/tours_dialog.xml:0
+msgid "Completed on"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model,name:dp_web_presenter.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__text_filter
+msgid "Containing Text"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.actions.act_window,help:dp_web_presenter.action_presenter_tour
+msgid "Create a guided tour"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__create_uid
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__create_uid
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour_user__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__create_date
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__create_date
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour_user__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__description
+msgid "Description"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__display_name
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__display_name
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour_user__display_name
+#: model:ir.model.fields,field_description:dp_web_presenter.field_ir_http__display_name
+#: model:ir.model.fields,field_description:dp_web_presenter.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,help:dp_web_presenter.field_res_config_settings__dp_presenter_hide_suggestions
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.res_config_settings_view_form
+msgid ""
+"Do not suggest guided tours. Users can still start them from the user menu."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour_user__never_ask
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_user_search
+msgid "Don't Ask Again"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/prompt/tour_prompt.xml:0
+msgid "Don't ask again"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__done_text
+msgid "Done When Containing"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__done_selector
+msgid "Done When Displayed"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__selector
+msgid "Element"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,help:dp_web_presenter.field_dp_presenter_tour__start_action_id
+msgid ""
+"Executed when the tour starts, for example a server action that prepares "
+"training data and opens it."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_step__step_type__info
+msgid "Explain"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,help:dp_web_presenter.field_dp_presenter_step__step_type
+msgid ""
+"Explain: the text is shown next to the element, the user continues with Next.\n"
+"Click the Element, Type a Text: the user does it to continue. In autoplay, the presenter does it with an animated cursor.\n"
+"Open an Action: opens a window, client or server action."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__finish_message
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_form
+msgid "Final Message"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/player/tour_player.js:0
+msgid "Finish"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_form
+msgid ""
+"Forget the answers of every user? The tour will be suggested to everyone "
+"again."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_tour__trigger_view_type__form
+msgid "Form"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_tour__trigger_view_type__graph
+msgid "Graph"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__group_ids
+msgid "Groups"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model,name:dp_web_presenter.model_dp_presenter_tour
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_form
+msgid "Guided Tour"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model,name:dp_web_presenter.model_dp_presenter_step
+msgid "Guided Tour Step"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model,name:dp_web_presenter.model_dp_presenter_tour_user
+msgid "Guided Tour of a User"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/core/presenter_registry.js:0
+#: code:addons/dp_web_presenter/static/src/tours_dialog/tours_dialog.xml:0
+#: model:ir.actions.act_window,name:dp_web_presenter.action_presenter_tour
+#: model:ir.ui.menu,name:dp_web_presenter.menu_presenter_tour
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_list
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_search
+msgid "Guided Tours"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model,name:dp_web_presenter.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_res_config_settings__dp_presenter_hide_suggestions
+msgid "Hide Recommended Tours"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__id
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__id
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour_user__id
+#: model:ir.model.fields,field_description:dp_web_presenter.field_ir_http__id
+#: model:ir.model.fields,field_description:dp_web_presenter.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/picker/element_picker.js:0
+msgid "Invalid"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/player/tour_player.xml:0
+msgid ""
+"Its element is not on the page. The page may differ from what the\n"
+"                            tour expects: try again, or skip the step."
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/player/tour_player.xml:0
+msgid "Just a moment..."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_tour__trigger_view_type__kanban
+msgid "Kanban"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour_user__done_date
+msgid "Last Completed"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__write_uid
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__write_uid
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour_user__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__write_date
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__write_date
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour_user__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_step__position__left
+msgid "Left"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_tour__trigger_view_type__list
+msgid "List"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.res_config_settings_view_form
+msgid "Manage Tours"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__trigger_model_id
+msgid "Model"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__name
+msgid "Name"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/picker/element_picker.xml:0
+msgid "Navigate"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/player/tour_player.js:0
+msgid "Next"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/tours_dialog/tours_dialog.xml:0
+msgid "No guided tour is available for you yet."
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/tours_dialog/tours_dialog.xml:0
+msgid "Not taken yet"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,help:dp_web_presenter.field_dp_presenter_tour__suggest_interval
+msgid ""
+"Number of days after which a completed or declined tour is suggested again."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,help:dp_web_presenter.field_dp_presenter_step__text_filter
+msgid "Only use an element containing this text (case insensitive)."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_step__step_type__action
+msgid "Open an Action"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__optional
+msgid "Optional"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/player/tour_player.js:0
+msgid "Pause"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_form
+msgid "Pick the element on the page"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_tour__trigger_view_type__pivot
+msgid "Pivot"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/player/tour_player.js:0
+msgid "Play the tour by itself"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour_user__postponed_until
+msgid "Postponed Until"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_form
+msgid "Preview"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/player/tour_player.xml:0
+msgid "Previous step"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__trigger_selector
+msgid "Required Element"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_step__position__right
+msgid "Right"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/picker/element_picker.xml:0
+msgid "Save"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/picker/element_picker.xml:0
+msgid "Select"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__sequence
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,help:dp_web_presenter.field_dp_presenter_tour__description
+msgid "Shown in the list of guided tours."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_form
+msgid "Shown with a rainbow when the user completes the tour"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/player/tour_player.xml:0
+#: code:addons/dp_web_presenter/static/src/prompt/tour_prompt.xml:0
+msgid "Skip"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,help:dp_web_presenter.field_dp_presenter_step__optional
+msgid "Skip the step silently when its element is not displayed."
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/tours_dialog/tours_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_form
+msgid "Start"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__start_action_id
+msgid "Start Action"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_step_form
+msgid "Step"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__step_count
+msgid "Step Count"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__step_ids
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_form
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_list
+msgid "Steps"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/tours_dialog/tours_dialog.js:0
+msgid "Steps: %(count)s"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/player/tour_player.xml:0
+msgid "Stop the tour"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/player/tour_player.xml:0
+msgid "Stop the tour (Esc)"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__suggest_interval
+msgid "Suggest Again After"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_form
+msgid "Suggest Again to Everyone"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/tours_dialog/tours_dialog.xml:0
+msgid "Suggest it again"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_form
+msgid "Suggest the Tour"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,help:dp_web_presenter.field_dp_presenter_tour__trigger_model_id
+msgid "Suggest the tour in the views of this model."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,help:dp_web_presenter.field_dp_presenter_tour__trigger_action_id
+msgid "Suggest the tour in this action."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,help:dp_web_presenter.field_dp_presenter_tour__trigger_view_type
+msgid "Suggest the tour in this type of view only."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_search
+msgid "Suggested"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/tours_dialog/tours_dialog.xml:0
+msgid "Take Again"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__content
+msgid "Text"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__value
+msgid "Text to Type"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/core/presenter_service.js:0
+msgid "The element of the step was saved."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,help:dp_web_presenter.field_dp_presenter_step__done_text
+msgid ""
+"The element showing the result must contain this text (case insensitive), in"
+" its content or in the value of its inputs: the exact value expected, so "
+"that another value chosen by the user is not taken for the result."
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-python
+#: code:addons/dp_web_presenter/models/presenter_step.py:0
+msgid "The step \"%(step)s\" of the tour \"%(tour)s\" needs a text to type."
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-python
+#: code:addons/dp_web_presenter/models/presenter_step.py:0
+msgid "The step \"%(step)s\" of the tour \"%(tour)s\" needs an action."
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-python
+#: code:addons/dp_web_presenter/models/presenter_step.py:0
+msgid "The step \"%(step)s\" of the tour \"%(tour)s\" needs an element."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.constraint,message:dp_web_presenter.constraint_dp_presenter_tour_suggest_interval_positive
+msgid "The tour must be suggested again after at least one day."
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-python
+#: code:addons/dp_web_presenter/models/presenter_tour.py:0
+msgid "The tour will be suggested again to every user."
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/player/tour_player.xml:0
+msgid "This step cannot be shown"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour_user__done_count
+msgid "Times Completed"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__name
+msgid "Title"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__tour_id
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour_user__tour_id
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_user_search
+msgid "Tour"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/tours_dialog/tours_dialog.xml:0
+msgid ""
+"Tours are not suggested automatically in this database. You can start them "
+"here."
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/player/tour_player.xml:0
+msgid "Try Again"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_step__step_type
+msgid "Type"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/player/tour_player.js:0
+msgid "Type %(value)s in the highlighted field to continue."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields.selection,name:dp_web_presenter.selection__dp_presenter_step__step_type__fill
+msgid "Type a Text"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/picker/element_picker.js:0
+msgid "Use the application as usual to reach the page, then click Select."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour_user__user_id
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_user_search
+msgid "User"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__user_state_ids
+msgid "Users"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,help:dp_web_presenter.field_dp_presenter_tour__group_ids
+msgid "Users who can take the tour. Leave empty for all internal users."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model:ir.model.fields,field_description:dp_web_presenter.field_dp_presenter_tour__trigger_view_type
+msgid "View Type"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_form
+msgid "What the user learns with this tour..."
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_step_form
+msgid "What the user sees here, and why it matters..."
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/prompt/tour_prompt.js:0
+msgid "Would you like to take the web tour %(name)s?"
+msgstr ""
+
+#. module: dp_web_presenter
+#. odoo-javascript
+#: code:addons/dp_web_presenter/static/src/prompt/tour_prompt.xml:0
+msgid "Yes"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_step_form
+msgid "e.g. Completion of the structure"
+msgstr ""
+
+#. module: dp_web_presenter
+#: model_terms:ir.ui.view,arch_db:dp_web_presenter.view_presenter_tour_form
+msgid "e.g. Discover the bills of materials"
+msgstr ""

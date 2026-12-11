@@ -1,0 +1,314 @@
+// Odoo 19 compiles Bootstrap without the "bs-" prefix: its theme colors are
+// exposed as --danger / --danger-rgb (they follow the dark mode as well).
+
+$o-zdc-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+// Highlight the whole component line without structure value, both when
+// the row is displayed ("Not set" tag) and while it is being edited.
+.o_list_renderer .o_data_row:has(.o_zdc_structure_missing) {
+    > td {
+        background-color: rgba(var(--danger-rgb), 0.1);
+    }
+
+    // drag handle, line buttons, trash bin...
+    .fa,
+    .oi {
+        color: var(--danger);
+    }
+
+    // ...but not the icon of the red "Not set" tag itself
+    .badge .fa,
+    .badge .oi {
+        color: inherit;
+    }
+}
+
+.o_zdc_structure_missing .o_input {
+    // list inputs have no border: draw the red underline with a shadow
+    box-shadow: inset 0 -1px 0 var(--danger);
+}
+
+// Banner above the tabs of the BoM.
+.o_field_zdc_structure_issues {
+    display: block;
+    width: 100%;
+}
+
+.o_zdc_structure_banner {
+    .o_zdc_structure_issue {
+        display: inline-block;
+        padding: 0.1rem 0;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+
+        // same width for "#1" and "#2": the messages stay aligned
+        .badge {
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    // "Fill in automatically" button
+    .o_zdc_structure_autofill {
+        --btn-padding-y: 0.125rem;
+        --btn-padding-x: 0.625rem;
+        display: inline-flex;
+        align-items: center;
+        border: 0;
+        border-radius: 50rem;
+        background-color: var(--danger);
+        color: #fff;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+
+        &:hover {
+            filter: brightness(0.92);
+        }
+
+        &:active {
+            transform: scale(0.96);
+        }
+
+        &:focus-visible {
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(var(--danger-rgb), 0.35);
+        }
+
+        .o_zdc_structure_autofill_count {
+            min-width: 1.25rem;
+            padding: 0 0.375rem;
+            border-radius: 50rem;
+            background-color: rgba(255, 255, 255, 0.25);
+            font-variant-numeric: tabular-nums;
+            text-align: center;
+        }
+    }
+
+    // element proposed for a line: click to apply it
+    .o_zdc_structure_suggestion {
+        border: 0;
+        vertical-align: baseline;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+        &:hover {
+            box-shadow: 0 0 0 1px currentColor;
+        }
+
+        &:active {
+            transform: scale(0.95);
+        }
+    }
+
+    // "N more" / "Show less" button
+    .o_zdc_structure_toggle {
+        --btn-padding-y: 0.125rem;
+        --btn-padding-x: 0.625rem;
+        display: inline-flex;
+        align-items: center;
+        border: 0;
+        border-radius: 50rem;
+        background-color: rgba(var(--danger-rgb), 0.12);
+        color: var(--danger);
+        font-weight: 500;
+        white-space: nowrap;
+        transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+
+        &:hover {
+            background-color: rgba(var(--danger-rgb), 0.2);
+        }
+
+        &:active {
+            transform: scale(0.96);
+        }
+
+        &:focus-visible {
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(var(--danger-rgb), 0.3);
+        }
+
+        .o_zdc_structure_chevron {
+            font-size: 0.75em;
+            transition: transform 0.3s $o-zdc-ease;
+        }
+
+        &.o_expanded .o_zdc_structure_chevron {
+            transform: rotate(-180deg);
+        }
+    }
+
+    // Folded entries: the height goes from 0 to the content height with
+    // grid-template-rows, then the entries fade in one after the other
+    // (the delay of each one is set by the component).
+    .o_zdc_structure_more {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.32s $o-zdc-ease;
+
+        > ul {
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        li {
+            opacity: 0;
+            transform: translateY(-0.375rem);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        &.o_expanded {
+            grid-template-rows: 1fr;
+
+            li {
+                opacity: 1;
+                transform: none;
+                transition-duration: 0.25s;
+                transition-delay: var(--zdc-reveal-delay, 0ms);
+            }
+        }
+    }
+}
+
+// Lines reached from the banner or the bar. No end value: the animation
+// fades back to the normal background of the line (red when still missing).
+.o_data_row.o_zdc_structure_flash > td {
+    animation: o-zdc-structure-flash 1.6s ease-out;
+}
+
+.o_data_row.o_zdc_structure_flash_success {
+    --zdc-flash-bg: rgba(var(--success-rgb), 0.25);
+}
+
+@keyframes o-zdc-structure-flash {
+    0%,
+    30% {
+        background-color: var(--zdc-flash-bg, rgba(var(--danger-rgb), 0.28));
+    }
+}
+
+// Segmented bar: component lines (BoM form and list) or cost (BoM Overview)
+// by structure element. The segments have the colors of the element tags.
+.o_zdc_structure_bar_track {
+    display: flex;
+    gap: 2px;
+    height: 0.625rem;
+    min-width: 4rem;
+    border-radius: 50rem;
+    overflow: hidden;
+
+    &:empty {
+        background-color: var(--border-color, #{$border-color});
+    }
+}
+
+.o_zdc_structure_bar_segment {
+    flex-basis: 0;
+    flex-shrink: 1;
+    min-width: 0.25rem;
+    transition: flex-grow 0.45s $o-zdc-ease, filter 0.15s ease;
+    // a new segment grows from nothing to its share
+    animation: o-zdc-structure-segment-in 0.45s $o-zdc-ease;
+}
+
+@keyframes o-zdc-structure-segment-in {
+    from {
+        flex-grow: 0;
+    }
+}
+
+@for $-index from 1 through length($o-colors) {
+    $-color: nth($o-colors, $-index);
+
+    .o_zdc_structure_color_#{$-index - 1} {
+        // same color as the tags of the element
+        background-color: adjust-color($-color, $lightness: 25%, $saturation: 15%);
+    }
+
+    .o_data_row.o_zdc_structure_flash_color_#{$-index - 1} {
+        --zdc-flash-bg: #{rgba($-color, 0.3)};
+    }
+}
+
+.o_zdc_structure_segment_missing {
+    background: repeating-linear-gradient(
+        -45deg,
+        rgba(var(--danger-rgb), 0.9) 0 0.25rem,
+        rgba(var(--danger-rgb), 0.55) 0.25rem 0.5rem
+    );
+}
+
+.o_zdc_structure_segment_operations {
+    background-color: $gray-400;
+}
+
+.o_zdc_structure_bar {
+    max-width: 18rem;
+
+    .o_zdc_structure_bar_value {
+        min-width: 3.25em;
+        text-align: end;
+        font-variant-numeric: tabular-nums;
+        transition: color 0.3s ease;
+    }
+
+    &.o_zdc_structure_bar_complete .o_zdc_structure_bar_value {
+        color: var(--success);
+    }
+}
+
+// clickable segments in the form only (a click in a list opens the record)
+.o_form_view .o_zdc_structure_bar_segment {
+    cursor: pointer;
+
+    &:hover {
+        filter: brightness(0.9) saturate(1.3);
+    }
+}
+
+// BoM Overview: cost by structure element
+.o_zdc_structure_costs {
+    flex: 0 1 26rem;
+    min-width: 18rem;
+
+    .o_zdc_structure_bar_track {
+        height: 0.75rem;
+    }
+
+    .o_zdc_structure_costs_row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto 3rem;
+        gap: 0.75rem;
+        align-items: center;
+        padding: 0.125rem 0;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .o_zdc_structure_costs_row_missing {
+        color: var(--danger);
+    }
+
+    .o_zdc_structure_costs_dot {
+        flex-shrink: 0;
+        width: 0.625rem;
+        height: 0.625rem;
+        border-radius: 50%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_zdc_structure_banner {
+        .o_zdc_structure_more,
+        .o_zdc_structure_more li,
+        .o_zdc_structure_chevron {
+            transition: none !important;
+        }
+    }
+
+    .o_zdc_structure_bar_segment {
+        transition: none !important;
+        animation: none !important;
+    }
+}

@@ -1,0 +1,381 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* zdc_mrp_bom_struct_tour
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260926\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 23:47+0000\n"
+"PO-Revision-Date: 2026-12-10 23:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.tour,finish_message:zdc_mrp_bom_struct_tour.tour_bom_structure
+msgid ""
+"<b>Well done!</b> The structure is complete and the order is confirmed."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_find_line
+msgid "A click on an entry scrolls to its line and makes it flash."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_production
+msgid "A manufacturing order"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_add_line
+msgid "Add a component"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_blocked
+msgid ""
+"An order cannot be confirmed while the structure of its bill of materials is"
+" incomplete. The message names the bill of materials and the number of lines"
+" to complete."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_back_to_production
+msgid "Back to the manufacturing order"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:ir.model,name:zdc_mrp_bom_struct_tour.model_mrp_bom
+msgid "Bill of Material"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_overview
+msgid "BoM Overview"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_type_product
+msgid "Choose the component"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_close_message
+msgid "Close the message and open the bill of materials."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_complete
+msgid "Complete"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_list
+msgid "Completion at a glance"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_bar
+msgid "Completion bar"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_confirm
+msgid "Confirm the order"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_blocked
+msgid "Confirmation blocked"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_confirmed
+msgid "Confirmed"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_costs
+msgid "Cost by structure"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct_tour.field_mrp_bom__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_complete
+msgid ""
+"Every line has a structure element: the bar is complete and the banner is "
+"gone."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_banner
+msgid "Everything in one place"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_autofill
+msgid "Fill in automatically"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_auto_structure
+msgid "Filled in for you"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_find_line
+msgid "Find a line"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.tour,description:zdc_mrp_bom_struct_tour.tour_bom_structure
+msgid ""
+"Find the bills of materials with an incomplete structure, complete them in a"
+" few clicks and see the cost of a product by structure."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:ir.actions.server,name:zdc_mrp_bom_struct_tour.action_structure_tour_open_bom
+msgid "Guided Tour: Open the Demo Bill of Materials"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:ir.actions.server,name:zdc_mrp_bom_struct_tour.action_structure_tour_open_production
+msgid "Guided Tour: Open the Demo Manufacturing Order"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:ir.actions.server,name:zdc_mrp_bom_struct_tour.action_structure_tour_start
+msgid "Guided Tour: Prepare the Demo Chair"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct_tour.field_mrp_bom__id
+msgid "ID"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_confirm_blocked
+msgid "Let's confirm it"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_close_message
+msgid "Let's fix it"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_confirm_blocked
+msgid "Let's try to confirm the order anyway."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_red_lines
+msgid "Lines to complete"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_suggestion
+msgid ""
+"Next to each entry: the element used for the same component in the other "
+"bills of materials. A click applies it."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_overview
+msgid "Now let's look at the overview of the bill of materials."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:product.template,name:zdc_mrp_bom_struct_tour.product_tour_chair
+msgid "Office Chair “Tour”"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_bar
+msgid ""
+"One segment per element, sized by its number of lines; the red one counts "
+"the lines without structure. A click on a segment shows its lines."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_open_bom
+msgid "Open the bill of materials"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_open_production
+msgid "Open the manufacturing order"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_autofill
+msgid "Or apply all the suggestions at once."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_product_group
+msgid "Product group"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_save
+msgid "Save"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_save
+msgid "Save the bill of materials."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_type_product
+msgid "Search the screw by its name and size."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_select_product
+msgid "Select it"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_select_product
+msgid "Select the screw in the list."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.tour,name:zdc_mrp_bom_struct_tour.tour_bom_structure
+msgid "Structure of Bills of Materials"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_welcome
+msgid "Structure of bills of materials"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_suggestion
+msgid "Suggestions"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_add_line
+msgid "Suggestions work for new lines too. Let's add a screw."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_list
+msgid ""
+"The <b>Structure</b> column shows how complete the structure of every bill "
+"of materials is. The red part counts the components without a structure "
+"element."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_banner
+msgid ""
+"The banner above the tabs lists the lines to complete, with their number and"
+" their component."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_product_group
+msgid ""
+"The bill of materials belongs to a <b>product group</b>, here office chairs."
+" The group lists the structure elements its components can be assigned to."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_welcome
+msgid ""
+"The components of a bill of materials are split by <b>structure "
+"elements</b>: metal parts, upholstery, consumables..."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_costs
+msgid ""
+"The cost of the product, split by structure element: what the metal parts, "
+"the upholstery or the consumables cost, at a glance."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct_tour/models/mrp_bom.py:0
+msgid ""
+"The guided tour plays on its demo chair, which is installed with the demo "
+"data."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_red_lines
+msgid ""
+"The lines without a structure element are highlighted in red, so they cannot"
+" go unnoticed."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_confirmed
+msgid ""
+"The order is confirmed, and each component shows its structure element here "
+"too."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_update_bom
+msgid ""
+"The order keeps its own copy of the components, made when it was created. "
+"The bill of materials changed since: let's update the order."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_auto_structure
+msgid ""
+"The structure element was set by itself, from the other bills of materials "
+"using this screw."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_confirm
+msgid "The structure is complete: the order can be confirmed now."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_production
+msgid ""
+"This order produces the demo chair. Three components of its bill of "
+"materials have no structure element yet."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_welcome
+msgid ""
+"This tour shows how an incomplete structure is found and completed in a few "
+"clicks: you make them yourself, on a demo chair of its own. Press "
+"<b>Autoplay</b> to sit back and watch instead."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_unfold
+msgid "Unfold the list"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_update_bom
+msgid "Update the components"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_unfold
+msgid ""
+"With more than two lines to complete, the list is folded. Let's unfold it."
+msgstr ""

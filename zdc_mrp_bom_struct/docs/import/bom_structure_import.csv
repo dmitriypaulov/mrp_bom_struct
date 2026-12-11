@@ -1,0 +1,6 @@
+code,product_tmpl_id,product_qty,structure_product_id,bom_line_ids/product_id,bom_line_ids/product_qty,bom_line_ids/structure_id
+COMFORT-IMPORT,Стілець офісний «Комфорт»,1,Стілець офісний,Каркас стільця сталевий,1,Металеві вироби
+,,,,Хрестовина пластикова,1,Пластикові вироби
+,,,,Тканина оббивна,1.5,Оббивка
+,,,,Гвинт М6×20,12,Розхідні матеріали
+,,,,Газліфт,1,

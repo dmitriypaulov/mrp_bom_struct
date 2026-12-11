@@ -1,0 +1,846 @@
+# Ukrainian translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* zdc_mrp_bom_struct
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260926\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 20:00+0000\n"
+"PO-Revision-Date: 2026-12-10 20:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_production.py:0
+msgid "\"%(bom)s\": %(count)s line(s) without a value in the \"Structure\" column"
+msgstr "«%(bom)s»: рядків без значення в колонці «Структура» — %(count)s"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/js/structure_bar_field.js:0
+msgid "%(name)s — lines: %(count)s of %(total)s (No. %(numbers)s)"
+msgstr "%(name)s — рядків: %(count)s з %(total)s (№ %(numbers)s)"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/js/structure_line_fields.js:0
+msgid "%s component lines have no value in the \"Structure\" column"
+msgstr "Рядків компонентів без значення в колонці «Структура»: %s"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/js/structure_line_fields.js:0
+msgid "%s more"
+msgstr "Ще %s"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/js/structure_line_fields.js:0
+msgid "1 component line has no value in the \"Structure\" column"
+msgstr "1 рядок компонента не містить значення в колонці «Структура»"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_form
+msgid ""
+"<i class=\"fa fa-info-circle me-1\" title=\"Info\"/>\n"
+"                                Sub-elements are available in the bills of materials of every product group of their parent."
+msgstr ""
+"<i class=\"fa fa-info-circle me-1\" title=\"Інформація\"/>\n"
+"                                Піделементи доступні в специфікаціях кожного продукту, до якого належить їхній батьківський елемент."
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_form
+msgid "<i class=\"fa fa-sitemap me-1\" title=\"Full name\"/>"
+msgstr "<i class=\"fa fa-sitemap me-1\" title=\"Повна назва\"/>"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.actions.act_window,help:zdc_mrp_bom_struct.mrp_structure_product_action
+msgid ""
+"A product group describes a type of product, e.g. \"Office chair\",\n"
+"                and lists the structure elements its components are split into."
+msgstr ""
+"Належність до продукту описує тип виробу, наприклад «Стілець офісний»,\n"
+"                і перелічує елементи структури, за якими розподіляються його компоненти."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.constraint,message:zdc_mrp_bom_struct.constraint_mrp_structure_product_name_company_uniq
+msgid ""
+"A product group with this name already exists. Reuse it (it may be archived)"
+" instead of creating a duplicate."
+msgstr "Належність до продукту з такою назвою вже існує. Використайте її (можливо, вона заархівована) замість створення дубліката."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.constraint,message:zdc_mrp_bom_struct.constraint_mrp_structure_element_name_level_company_uniq
+msgid ""
+"A structure element with this name already exists at this level. Reuse it "
+"(it may be archived) instead of creating a duplicate."
+msgstr "Елемент структури з такою назвою вже існує на цьому рівні. Використайте його (можливо, він заархівований) замість створення дубліката."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__active
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__active
+msgid "Active"
+msgstr "Активний"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom__structure_allowed_element_ids
+msgid "Allowed Structure Elements"
+msgstr "Доступні елементи структури"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_form
+msgid "Also Used In"
+msgstr "Також використовується в"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/xml/structure_fields.xml:0
+msgid "Apply this suggestion"
+msgstr "Застосувати пропозицію"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_form
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_search
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_form
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_search
+msgid "Archived"
+msgstr "Заархівовано"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_res_config_settings__bom_structure_confirm_reset
+msgid ""
+"Ask for a confirmation in a dialog instead of a notification when a change "
+"of the BoM clears the \"Structure\" column of its lines."
+msgstr "Запитувати підтвердження в діалозі замість сповіщення, коли зміна специфікації очищує колонку «Структура» в її рядках."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model,name:zdc_mrp_bom_struct.model_report_mrp_report_bom_structure
+msgid "BOM Overview Report"
+msgstr "Звіт «Огляд специфікації»"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model,name:zdc_mrp_bom_struct.model_mrp_bom
+msgid "Bill of Material"
+msgstr "Специфікація"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model,name:zdc_mrp_bom_struct.model_mrp_bom_line
+msgid "Bill of Material Line"
+msgstr "Рядок специфікації"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.product_template_form_view_inherit_structure
+msgid "Bill of Materials"
+msgstr "Специфікація"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__bom_ids
+msgid "Bills of Materials"
+msgstr "Специфікації"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_bom.py:0
+msgid "Bills of Materials: %s"
+msgstr "Специфікації: %s"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__bom_count
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__bom_count
+msgid "BoM Count"
+msgstr "Кількість специфікацій"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__bom_line_ids
+msgid "BoM Lines"
+msgstr "Рядки специфікацій"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_bom.py:0
+#: model:ir.ui.menu,name:zdc_mrp_bom_struct.menu_mrp_bom_structure
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.res_config_settings_view_form_inherit_structure
+msgid "BoM Structure"
+msgstr "Структура BOM"
+
+#. module: zdc_mrp_bom_struct
+#: model:res.groups,name:zdc_mrp_bom_struct.group_bom_structure_editor
+msgid "BoM Structure Catalog Editor"
+msgstr "Редактор довідника структури BOM"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model,name:zdc_mrp_bom_struct.model_mrp_structure_element
+msgid "BoM Structure Element"
+msgstr "Елемент структури BOM"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model,name:zdc_mrp_bom_struct.model_mrp_structure_product
+msgid "BoM Structure Product Group"
+msgstr "Належність до продукту (структура BOM)"
+
+#. module: zdc_mrp_bom_struct
+#: model:res.groups,name:zdc_mrp_bom_struct.group_bom_structure_by_product
+msgid "BoM Structure for Selected Products Only"
+msgstr "Структура BOM лише для вибраних товарів"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_production__structure_enabled
+msgid "BoM Uses Structure"
+msgstr "Специфікація використовує структуру"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_form
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_form
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_list
+msgid "BoMs"
+msgstr "Специфікації"
+
+#. module: zdc_mrp_bom_struct
+#: model:res.groups,comment:zdc_mrp_bom_struct.group_bom_structure_editor
+msgid ""
+"Can create and edit the product groups and structure elements of the BoM "
+"structure catalog."
+msgstr "Може створювати та редагувати значення «Належність до продукту» й елементи структури в довіднику структури BOM."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/js/structure_confirm_fields.js:0
+msgid "Cancel"
+msgstr "Скасувати"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/js/structure_confirm_fields.js:0
+msgid "Clear the structure?"
+msgstr "Очистити структуру?"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__color
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__color
+msgid "Color"
+msgstr "Колір"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__company_id
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__company_id
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_search
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_search
+msgid "Company"
+msgstr "Компанія"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model,name:zdc_mrp_bom_struct.model_res_config_settings
+msgid "Config Settings"
+msgstr "Налаштування конфігурації"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_res_config_settings__bom_structure_confirm_reset
+msgid "Confirm Before Clearing the Structure"
+msgstr "Підтвердження перед очищенням структури"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom__structure_confirm_reset
+msgid "Confirm Structure Reset"
+msgstr "Підтверджувати очищення структури"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/js/structure_confirm_fields.js:0
+msgid "Confirm change"
+msgstr "Підтверджую зміну"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/xml/bom_overview.xml:0
+msgid "Cost by Structure"
+msgstr "Собівартість за структурою"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.actions.act_window,help:zdc_mrp_bom_struct.mrp_structure_product_action
+msgid "Create a product group"
+msgstr "Створіть належність до продукту"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.actions.act_window,help:zdc_mrp_bom_struct.mrp_structure_element_action
+msgid "Create a structure element"
+msgstr "Створіть елемент структури"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__create_uid
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__create_uid
+msgid "Created by"
+msgstr "Створив"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__create_date
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__create_date
+msgid "Created on"
+msgstr "Створено"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__note
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_form
+msgid "Description"
+msgstr "Опис"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom__display_name
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom_line__display_name
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_production__display_name
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__display_name
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__display_name
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_product_template__display_name
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_report_mrp_report_bom_structure__display_name
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_move__display_name
+msgid "Display Name"
+msgstr "Назва для відображення"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_search
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_form
+msgid "Element"
+msgstr "Елемент"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_mrp_bom_line__structure_id
+msgid "Element of the product structure this component belongs to."
+msgstr "Елемент структури продукту, до якого належить цей компонент."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__element_count
+msgid "Elements"
+msgstr "Елементи"
+
+#. module: zdc_mrp_bom_struct
+#: model:res.groups,comment:zdc_mrp_bom_struct.group_bom_structure_by_product
+msgid ""
+"Feature flag: only the BoMs of products with \"Use Structure in BoM\" can "
+"use the structure."
+msgstr "Перемикач функції: структуру можуть використовувати лише специфікації товарів з позначкою «Використовувати структуру в BOM»."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/xml/structure_fields.xml:0
+msgid "Fill in automatically"
+msgstr "Заповнити автоматично"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__complete_name
+msgid "Full Name"
+msgstr "Повна назва"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_mrp_structure_product__element_ids
+msgid ""
+"Groups of components this product is made of. Sub-elements of the listed "
+"elements are available as well."
+msgstr "Групи компонентів, з яких складається продукт. Піделементи перелічених елементів також доступні."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom__id
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom_line__id
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_production__id
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__id
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__id
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_product_template__id
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_report_mrp_report_bom_structure__id
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_res_config_settings__id
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_move__id
+msgid "ID"
+msgstr "ID"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.view_mrp_bom_filter_inherit_structure
+msgid "Incomplete Structure"
+msgstr "Неповна структура"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_form
+msgid "Internal notes about this product structure..."
+msgstr "Внутрішні примітки щодо структури продукту..."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__write_uid
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__write_uid
+msgid "Last Updated by"
+msgstr "Востаннє оновив"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__write_date
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__write_date
+msgid "Last Updated on"
+msgstr "Останнє оновлення"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_mrp_structure_element__company_id
+msgid "Leave empty to share the element between all companies."
+msgstr "Залиште порожнім, щоб елемент був спільним для всіх компаній."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_mrp_structure_product__company_id
+msgid "Leave empty to share the product group between all companies."
+msgstr "Залиште порожнім, щоб значення було спільним для всіх компаній."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_bom.py:0
+msgid ""
+"Line No. %(line)s, component [%(component)s] has no value in the "
+"\"Structure\" column."
+msgstr "Рядок № %(line)s, компонент [%(component)s] не містить значення в колонці «Структура»."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom__structure_missing_count
+msgid "Lines Without Structure"
+msgstr "Рядки без структури"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_res_config_settings__group_bom_structure_editor
+msgid "Managers Edit the Structure Catalog"
+msgstr "Керівники редагують довідник структури"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model,name:zdc_mrp_bom_struct.model_mrp_production
+msgid "Manufacturing Order"
+msgstr "Замовлення на виробництво"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__name
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__name
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_list
+msgid "Name"
+msgstr "Назва"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_search
+msgid "Not Used"
+msgstr "Не використовується"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/report/mrp_report_bom_structure.py:0
+#: code:addons/zdc_mrp_bom_struct/static/src/js/structure_bar_field.js:0
+#: code:addons/zdc_mrp_bom_struct/static/src/xml/bom_overview.xml:0
+#: code:addons/zdc_mrp_bom_struct/static/src/xml/structure_fields.xml:0
+msgid "Not set"
+msgstr "Не задано"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.res_config_settings_view_form_inherit_structure
+msgid ""
+"Only the bills of materials of products marked \"Use Structure in BoM\" "
+"(Inventory tab of the product) can use the structure."
+msgstr "Структуру можуть використовувати лише специфікації товарів з позначкою «Використовувати структуру в BOM» (вкладка «Склад» товару)."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_res_config_settings__group_bom_structure_by_product
+msgid ""
+"Only the bills of materials of products with \"Use Structure in BoM\" can "
+"use the structure."
+msgstr "Структуру можуть використовувати лише специфікації товарів з позначкою «Використовувати структуру в BOM»."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/report/mrp_report_bom_structure.py:0
+msgid "Operations"
+msgstr "Операції"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_mrp_structure_element__parent_id
+msgid ""
+"Optional upper level of the structure. A sub-element is available for every "
+"product group its parent is available for."
+msgstr "Необов'язковий вищий рівень структури. Піделемент доступний для кожного продукту, для якого доступний його батьківський елемент."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__parent_id
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_search
+msgid "Parent Element"
+msgstr "Батьківський елемент"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__parent_path
+msgid "Parent Path"
+msgstr "Батьківський шлях"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model,name:zdc_mrp_bom_struct.model_product_template
+msgid "Product"
+msgstr "Товар"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom__structure_product_id
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_form
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.view_mrp_bom_filter_inherit_structure
+msgid "Product Group"
+msgstr "Належність до продукту"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.actions.act_window,name:zdc_mrp_bom_struct.mrp_structure_product_action
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__product_ids
+#: model:ir.ui.menu,name:zdc_mrp_bom_struct.menu_mrp_structure_product
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_form
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_list
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_search
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.res_config_settings_view_form_inherit_structure
+msgid "Product Groups"
+msgstr "Належність до продукту"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.res_config_settings_view_form_inherit_structure
+msgid ""
+"Product groups and the structure elements their components are split into"
+msgstr "Належність до продукту та елементи структури, за якими розподіляються компоненти"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_mrp_structure_element__product_ids
+msgid "Product groups this element belongs to."
+msgstr "Продукти, до структури яких належить цей елемент."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/xml/structure_fields.xml:0
+msgid "Select the structure element of this component"
+msgstr "Виберіть елемент структури для цього компонента"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_bom_form_view_inherit_structure
+msgid "Select the type of product..."
+msgstr "Виберіть тип продукту..."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__sequence
+msgid "Sequence"
+msgstr "Послідовність"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_bom.py:0
+msgid ""
+"Set a product group on the bill of materials \"%s\": it is required when "
+"\"Structure\" is enabled."
+msgstr "Заповніть поле «Належність до продукту» у специфікації «%s»: воно обов'язкове, коли увімкнено «Структура»."
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_form
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_form
+msgid "Shared between companies"
+msgstr "Спільне для всіх компаній"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.res_config_settings_view_form_inherit_structure
+msgid ""
+"Show a confirmation dialog instead of a notification when a change of the "
+"product group, of the \"Structure\" checkbox or of the BoM type clears the "
+"\"Structure\" column."
+msgstr "Показувати діалог підтвердження замість сповіщення, коли зміна належності до продукту, прапорця «Структура» або типу специфікації очищує колонку «Структура»."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/js/structure_line_fields.js:0
+msgid "Show less"
+msgstr "Згорнути"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/xml/structure_fields.xml:0
+msgid "Show the line"
+msgstr "Показати рядок"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_mrp_bom__use_structure
+msgid ""
+"Split the components of this bill of materials by the structure elements of "
+"a product group."
+msgstr "Розподілити компоненти цієї специфікації за елементами структури продукту."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model,name:zdc_mrp_bom_struct.model_stock_move
+msgid "Stock Move"
+msgstr "Складське переміщення"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/xml/bom_overview.xml:0
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom__use_structure
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom_line__structure_id
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_move__structure_id
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_bom_tree_view_inherit_structure
+msgid "Structure"
+msgstr "Структура"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom__structure_available
+msgid "Structure Available"
+msgstr "Структура доступна"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom__structure_breakdown
+msgid "Structure Breakdown"
+msgstr "Розподіл за структурою"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.res_config_settings_view_form_inherit_structure
+msgid "Structure Catalog"
+msgstr "Довідник структури"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom_line__structure_color
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_move__structure_color
+msgid "Structure Color"
+msgstr "Колір структури"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom__structure_progress
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_bom_form_view_inherit_structure
+msgid "Structure Completion"
+msgstr "Заповненість структури"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_form
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.view_mrp_bom_filter_inherit_structure
+msgid "Structure Element"
+msgstr "Елемент структури"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.actions.act_window,name:zdc_mrp_bom_struct.mrp_structure_element_action
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_product__element_ids
+#: model:ir.ui.menu,name:zdc_mrp_bom_struct.menu_mrp_structure_element
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_list
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_search
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_form
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.res_config_settings_view_form_inherit_structure
+msgid "Structure Elements"
+msgstr "Елементи структури"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom__structure_issues
+msgid "Structure Issues"
+msgstr "Проблеми структури"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.actions.act_window,help:zdc_mrp_bom_struct.mrp_structure_element_action
+msgid ""
+"Structure elements group the components of a product, e.g. \"Metal parts\" or \"Upholstery\".\n"
+"                An element can belong to several product groups."
+msgstr ""
+"Елементи структури групують компоненти продукту, наприклад «Металеві вироби» або «Оббивка».\n"
+"                Один елемент може належати до кількох продуктів."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_res_config_settings__group_bom_structure_by_product
+msgid "Structure for Selected Products Only"
+msgstr "Структура лише для вибраних товарів"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_stock_move__structure_id
+msgid ""
+"Structure of the BoM line this component comes from, copied when the "
+"manufacturing order is created."
+msgstr "Структура рядка специфікації, з якого походить компонент; копіюється під час створення замовлення на виробництво."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/js/structure_bar_field.js:0
+msgid "Structure set on %(count)s of %(total)s component lines"
+msgstr "Структуру задано для %(count)s з %(total)s рядків компонентів"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom__structure_filled_count
+msgid "Structured Lines"
+msgstr "Рядки зі структурою"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__child_ids
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_form
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_form
+msgid "Sub-elements"
+msgstr "Піделементи"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_mrp_bom__structure_confirm_reset
+msgid ""
+"Technical field: ask for a confirmation before clearing the structure of the"
+" lines."
+msgstr "Технічне поле: запитувати підтвердження перед очищенням структури рядків."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_mrp_bom__structure_allowed_element_ids
+msgid "Technical field: elements that can be selected in the component lines."
+msgstr "Технічне поле: елементи, які можна вибрати в рядках компонентів."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_mrp_production__structure_enabled
+msgid "Technical field: show the structure of the components."
+msgstr "Технічне поле: показувати структуру компонентів."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_mrp_bom__structure_available
+msgid ""
+"Technical field: the structure can be used for the product of this BoM."
+msgstr "Технічне поле: структуру можна використовувати для товару цієї специфікації."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_bom_line.py:0
+msgid ""
+"The component \"%(component)s\" of the bill of materials \"%(bom)s\" has the"
+" structure \"%(element)s\" but the bill of materials has no product group."
+msgstr "Компонент «%(component)s» специфікації «%(bom)s» має структуру «%(element)s», але в специфікації не заповнено «Належність до продукту»."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_structure_element.py:0
+msgid ""
+"The element has sub-elements. Delete or move them first, or archive the "
+"element instead."
+msgstr "Елемент має піделементи. Спочатку видаліть або перемістіть їх чи заархівуйте елемент."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_production.py:0
+msgid ""
+"The manufacturing order cannot be confirmed because the structure of its bill of materials is incomplete:\n"
+"%s"
+msgstr ""
+"Замовлення на виробництво не можна підтвердити, оскільки структура його специфікації неповна:\n"
+"%s"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_bom.py:0
+msgid ""
+"The product group of the bill of materials \"%s\" can only be set when "
+"\"Structure\" is enabled."
+msgstr "Поле «Належність до продукту» у специфікації «%s» можна заповнити лише за увімкненої «Структура»."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_bom_line.py:0
+msgid ""
+"The structure \"%(element)s\" of the component \"%(component)s\" does not "
+"belong to the product group \"%(product)s\" of the bill of materials "
+"\"%(bom)s\"."
+msgstr "Структура «%(element)s» компонента «%(component)s» не належить до продукту «%(product)s» специфікації «%(bom)s»."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_bom.py:0
+msgid ""
+"The structure can only be used on bills of materials of type \"Manufacture "
+"this product\" (\"%s\")."
+msgstr "Структуру можна використовувати лише в специфікаціях типу «Виготовляти цей товар» («%s»)."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_structure_element.py:0
+#: code:addons/zdc_mrp_bom_struct/models/mrp_structure_product.py:0
+msgid ""
+"The value is used in bills of materials. It cannot be deleted, archive it "
+"instead."
+msgstr "Значення використовується в специфікаціях. Видалення неможливе, використайте архівування."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/js/structure_confirm_fields.js:0
+msgid ""
+"This change clears the \"Structure\" column in %s line(s) of the bill of "
+"materials."
+msgstr "Ця зміна очистить колонку «Структура» в рядках специфікації (кількість рядків: %s)."
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_search
+msgid "Top Level"
+msgstr "Верхній рівень"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_form
+msgid "Top level"
+msgstr "Верхній рівень"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_mrp_bom__structure_product_id
+msgid ""
+"Type of product this bill of materials belongs to. It defines the structure "
+"elements available in the component lines."
+msgstr "Тип продукту, до якого належить специфікація. Визначає елементи структури, доступні в рядках компонентів."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_product_product__use_bom_structure
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_product_template__use_bom_structure
+msgid "Use Structure in BoM"
+msgstr "Використовувати структуру в BOM"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-javascript
+#: code:addons/zdc_mrp_bom_struct/static/src/xml/structure_fields.xml:0
+msgid ""
+"Use the elements chosen for these components in the other bills of materials"
+msgstr "Використати елементи, обрані для цих компонентів в інших специфікаціях"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_search
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_search
+msgid "Used in BoMs"
+msgstr "Використовується в специфікаціях"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_bom.py:0
+msgid ""
+"Values in the \"Structure\" column have been cleared. To restore them, click"
+" \"Discard\"."
+msgstr "Значення в колонці «Структура» очищено. Щоб повернути їх, натисніть «Відкинути»."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_res_config_settings__group_bom_structure_editor
+msgid ""
+"When disabled, only Settings administrators can create and edit product "
+"groups and structure elements."
+msgstr "Якщо вимкнено, створювати й редагувати довідник структури можуть лише адміністратори налаштувань."
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.res_config_settings_view_form_inherit_structure
+msgid ""
+"When disabled, only Settings administrators can create and edit the catalog."
+" Other manufacturing users only select its values in the bills of materials."
+msgstr "Якщо вимкнено, створювати й редагувати довідник можуть лише адміністратори налаштувань. Інші користувачі виробництва лише вибирають його значення в специфікаціях."
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_product_product__use_bom_structure
+#: model:ir.model.fields,help:zdc_mrp_bom_struct.field_product_template__use_bom_structure
+msgid ""
+"When the BoM structure is restricted to selected products (Manufacturing "
+"settings), only the bills of materials of the products with this option can "
+"use the \"Structure\" and \"Product Group\" fields."
+msgstr "Якщо структуру BOM обмежено вибраними товарами (налаштування виробництва), поля «Структура» й «Належність до продукту» доступні лише у специфікаціях товарів з цією опцією."
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.view_mrp_bom_filter_inherit_structure
+msgid "With Structure"
+msgstr "Зі структурою"
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_structure_element.py:0
+msgid "You cannot create a recursive structure of elements."
+msgstr "Не можна створити рекурсивну структуру елементів."
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_form
+msgid "e.g. Metal parts"
+msgstr "напр. Металеві вироби"
+
+#. module: zdc_mrp_bom_struct
+#: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_product_view_form
+msgid "e.g. Office chair"
+msgstr "напр. Стілець офісний"

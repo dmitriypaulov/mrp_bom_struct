@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_structure_element_view_list" model="ir.ui.view">
+        <field name="name">mrp.structure.element.list</field>
+        <field name="model">mrp.structure.element</field>
+        <field name="arch" type="xml">
+            <list string="Structure Elements">
+                <field name="complete_name" string="Name"/>
+                <field name="product_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="active" widget="boolean_toggle" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mrp_structure_element_view_form" model="ir.ui.view">
+        <field name="name">mrp.structure.element.form</field>
+        <field name="model">mrp.structure.element</field>
+        <field name="arch" type="xml">
+            <form string="Structure Element">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_boms" type="object" class="oe_stat_button"
+                                icon="fa-flask" invisible="not bom_count">
+                            <field name="bom_count" widget="statinfo" string="BoMs"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Metal parts"/></h1>
+                        <div class="text-muted" invisible="not parent_id">
+                            <i class="fa fa-sitemap me-1" title="Full name"/><field name="complete_name" class="d-inline"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="parent_id" placeholder="Top level" options="{'no_quick_create': True}"/>
+                            <field name="active" widget="boolean_toggle" options="{'autosave': False}"/>
+                        </group>
+                        <group>
+                            <field name="color" widget="color_picker"/>
+                            <field name="company_id" groups="base.group_multi_company" placeholder="Shared between companies"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Product Groups" name="product_groups">
+                            <field name="product_ids" context="{'active_test': False}">
+                                <list>
+                                    <field name="sequence" column_invisible="True"/>
+                                    <field name="name"/>
+                                    <field name="element_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                                    <field name="active" widget="boolean_toggle" readonly="1" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Sub-elements" name="sub_elements">
+                            <field name="child_ids" context="{'default_parent_id': id, 'default_company_id': company_id}">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="product_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create': True}" optional="show"/>
+                                    <field name="active" widget="boolean_toggle" optional="show"/>
+                                </list>
+                            </field>
+                            <div class="text-muted small">
+                                <i class="fa fa-info-circle me-1" title="Info"/>
+                                Sub-elements are available in the bills of materials of every product group of their parent.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="mrp_structure_element_view_search" model="ir.ui.view">
+        <field name="name">mrp.structure.element.search</field>
+        <field name="model">mrp.structure.element</field>
+        <field name="arch" type="xml">
+            <search string="Structure Elements">
+                <field name="complete_name" string="Element"/>
+                <field name="product_ids"/>
+                <field name="parent_id" operator="child_of"/>
+                <filter string="Top Level" name="top_level" domain="[('parent_id', '=', False)]"/>
+                <filter string="Used in BoMs" name="used" domain="[('bom_line_ids', '!=', False)]"/>
+                <filter string="Not Used" name="not_used" domain="[('bom_line_ids', '=', False)]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Parent Element" name="group_by_parent" context="{'group_by': 'parent_id'}"/>
+                    <filter string="Company" name="group_by_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="mrp_structure_element_action" model="ir.actions.act_window">
+        <field name="name">Structure Elements</field>
+        <field name="res_model">mrp.structure.element</field>
+        <field name="path">bom-structure-elements</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="mrp_structure_element_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a structure element
+            </p><p>
+                Structure elements group the components of a product, e.g. "Metal parts" or "Upholstery".
+                An element can belong to several product groups.
+            </p>
+        </field>
+    </record>
+</odoo>

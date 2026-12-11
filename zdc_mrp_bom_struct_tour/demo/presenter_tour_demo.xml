@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The demo chair of the tour: its lines and its manufacturing order are
+         created again at each start of the tour (see _structure_tour_reset). -->
+    <record id="product_tour_chair" model="product.template">
+        <field name="name">Office Chair “Tour”</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="list_price">2990.0</field>
+        <field name="use_bom_structure" eval="True"/>
+    </record>
+    <record id="bom_tour_chair" model="mrp.bom">
+        <field name="product_tmpl_id" ref="product_tour_chair"/>
+        <field name="product_qty">1</field>
+        <field name="type">normal</field>
+        <field name="use_structure" eval="True"/>
+        <field name="structure_product_id" ref="zdc_mrp_bom_struct.structure_product_office_chair"/>
+    </record>
+    <function model="mrp.bom" name="_structure_tour_reset"/>
+
+    <!-- The tour -->
+    <record id="tour_bom_structure" model="dp.presenter.tour">
+        <field name="name">Structure of Bills of Materials</field>
+        <field name="sequence">10</field>
+        <field name="description">Find the bills of materials with an incomplete structure, complete them in a few clicks and see the cost of a product by structure.</field>
+        <field name="trigger_action_id" ref="mrp.mrp_bom_form_action"/>
+        <field name="trigger_model_id" ref="mrp.model_mrp_bom"/>
+        <field name="trigger_view_type">list</field>
+        <field name="start_action_id" ref="action_structure_tour_start"/>
+        <field name="group_ids" eval="[Command.link(ref('mrp.group_mrp_manager'))]"/>
+        <field name="finish_message" type="html">
+            <p><b>Well done!</b> The structure is complete and the order is confirmed.</p>
+        </field>
+    </record>
+
+    <!-- 1. Where incomplete structures show up -->
+    <record id="tour_bom_structure_step_welcome" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">10</field>
+        <field name="step_type">info</field>
+        <field name="name">Structure of bills of materials</field>
+        <field name="content" type="html">
+            <p>The components of a bill of materials are split by <b>structure elements</b>: metal parts, upholstery, consumables...</p>
+            <p>This tour shows how an incomplete structure is found and completed in a few clicks: you make them yourself, on a demo chair of its own. Press <b>Autoplay</b> to sit back and watch instead.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_list" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">20</field>
+        <field name="step_type">info</field>
+        <field name="name">Completion at a glance</field>
+        <field name="selector">th[data-name="structure_breakdown"]</field>
+        <field name="position">left</field>
+        <field name="content" type="html">
+            <p>The <b>Structure</b> column shows how complete the structure of every bill of materials is. The red part counts the components without a structure element.</p>
+        </field>
+    </record>
+
+    <!-- 2. An incomplete structure blocks the manufacturing orders -->
+    <record id="tour_bom_structure_step_open_production" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">30</field>
+        <field name="step_type">action</field>
+        <field name="name">Open the manufacturing order</field>
+        <field name="action_id" ref="action_structure_tour_open_production"/>
+    </record>
+    <record id="tour_bom_structure_step_production" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">40</field>
+        <field name="step_type">info</field>
+        <field name="name">A manufacturing order</field>
+        <field name="selector">.o_form_view .o_field_widget[name="move_raw_ids"]</field>
+        <field name="content" type="html">
+            <p>This order produces the demo chair. Three components of its bill of materials have no structure element yet.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_confirm_blocked" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">50</field>
+        <field name="step_type">click</field>
+        <field name="name">Let's confirm it</field>
+        <field name="selector">.o_form_view button[name="action_confirm"]</field>
+        <field name="content" type="html">
+            <p>Let's try to confirm the order anyway.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_blocked" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">60</field>
+        <field name="step_type">info</field>
+        <field name="name">Confirmation blocked</field>
+        <field name="selector">.modal .o_error_dialog</field>
+        <field name="content" type="html">
+            <p>An order cannot be confirmed while the structure of its bill of materials is incomplete. The message names the bill of materials and the number of lines to complete.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_close_message" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">70</field>
+        <field name="step_type">click</field>
+        <field name="name">Let's fix it</field>
+        <field name="selector">.modal .o_error_dialog .modal-footer .btn-primary</field>
+        <!-- closed another way (Escape): no message on the order anymore -->
+        <field name="done_selector">body:not(:has(.o_error_dialog)) .o_form_view button[name="action_confirm"]</field>
+        <field name="content" type="html">
+            <p>Close the message and open the bill of materials.</p>
+        </field>
+    </record>
+
+    <!-- 3. The bill of materials: what is missing -->
+    <record id="tour_bom_structure_step_open_bom" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">80</field>
+        <field name="step_type">action</field>
+        <field name="name">Open the bill of materials</field>
+        <field name="action_id" ref="action_structure_tour_open_bom"/>
+    </record>
+    <record id="tour_bom_structure_step_product_group" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">90</field>
+        <field name="step_type">info</field>
+        <field name="name">Product group</field>
+        <field name="selector">.o_form_view .o_field_widget[name="structure_product_id"]</field>
+        <field name="content" type="html">
+            <p>The bill of materials belongs to a <b>product group</b>, here office chairs. The group lists the structure elements its components can be assigned to.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_bar" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">100</field>
+        <field name="step_type">info</field>
+        <field name="name">Completion bar</field>
+        <field name="selector">.o_form_view .o_field_widget[name="structure_breakdown"]</field>
+        <field name="content" type="html">
+            <p>One segment per element, sized by its number of lines; the red one counts the lines without structure. A click on a segment shows its lines.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_red_lines" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">110</field>
+        <field name="step_type">info</field>
+        <field name="name">Lines to complete</field>
+        <field name="selector">.o_field_widget[name="bom_line_ids"] .o_list_renderer</field>
+        <field name="position">top</field>
+        <field name="content" type="html">
+            <p>The lines without a structure element are highlighted in red, so they cannot go unnoticed.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_banner" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">120</field>
+        <field name="step_type">info</field>
+        <field name="name">Everything in one place</field>
+        <field name="selector">.o_zdc_structure_banner</field>
+        <field name="content" type="html">
+            <p>The banner above the tabs lists the lines to complete, with their number and their component.</p>
+        </field>
+    </record>
+
+    <!-- 4. Completing the structure -->
+    <record id="tour_bom_structure_step_unfold" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">130</field>
+        <field name="step_type">click</field>
+        <field name="name">Unfold the list</field>
+        <field name="selector">.o_zdc_structure_banner .o_zdc_structure_toggle</field>
+        <field name="content" type="html">
+            <p>With more than two lines to complete, the list is folded. Let's unfold it.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_find_line" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">140</field>
+        <field name="step_type">click</field>
+        <field name="name">Find a line</field>
+        <field name="selector">.o_zdc_structure_banner .o_zdc_structure_issue</field>
+        <field name="position">top</field>
+        <field name="content" type="html">
+            <p>A click on an entry scrolls to its line and makes it flash.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_suggestion" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">150</field>
+        <field name="step_type">click</field>
+        <field name="name">Suggestions</field>
+        <field name="selector">.o_zdc_structure_banner .o_zdc_structure_suggestion</field>
+        <field name="position">top</field>
+        <field name="content" type="html">
+            <p>Next to each entry: the element used for the same component in the other bills of materials. A click applies it.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_autofill" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">160</field>
+        <field name="step_type">click</field>
+        <field name="name">Fill in automatically</field>
+        <field name="selector">.o_zdc_structure_banner .o_zdc_structure_autofill</field>
+        <field name="content" type="html">
+            <p>Or apply all the suggestions at once.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_complete" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">170</field>
+        <field name="step_type">info</field>
+        <field name="name">Complete</field>
+        <field name="selector">.o_form_view .o_field_widget[name="structure_breakdown"]</field>
+        <field name="content" type="html">
+            <p>Every line has a structure element: the bar is complete and the banner is gone.</p>
+        </field>
+    </record>
+
+    <!-- 5. New lines are completed by themselves -->
+    <record id="tour_bom_structure_step_add_line" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">180</field>
+        <field name="step_type">click</field>
+        <field name="name">Add a component</field>
+        <field name="selector">.o_field_widget[name="bom_line_ids"] .o_field_x2many_list_row_add a</field>
+        <field name="content" type="html">
+            <p>Suggestions work for new lines too. Let's add a screw.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_type_product" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">190</field>
+        <field name="step_type">fill</field>
+        <field name="name">Choose the component</field>
+        <field name="selector">.o_field_widget[name="bom_line_ids"] .o_selected_row .o_field_widget[name="product_id"] input</field>
+        <field name="value">Гвинт М6</field>
+        <!-- done when this very screw is chosen (with Enter, or before the step), not another product -->
+        <field name="done_selector">.o_field_widget[name="bom_line_ids"] .o_selected_row .o_field_widget[name="product_id"]:has(.o_external_button)</field>
+        <field name="done_text">Гвинт М6</field>
+        <field name="content" type="html">
+            <p>Search the screw by its name and size.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_select_product" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">200</field>
+        <field name="step_type">click</field>
+        <field name="name">Select it</field>
+        <field name="selector">.o-autocomplete--dropdown-menu .o-autocomplete--dropdown-item</field>
+        <field name="text_filter">М6×20</field>
+        <field name="done_selector">.o_field_widget[name="bom_line_ids"] .o_selected_row .o_field_widget[name="product_id"]:has(.o_external_button)</field>
+        <field name="done_text">М6×20</field>
+        <field name="content" type="html">
+            <p>Select the screw in the list.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_auto_structure" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">210</field>
+        <field name="step_type">info</field>
+        <field name="name">Filled in for you</field>
+        <!-- the line of this very screw, once its structure is set: with another
+             product (changed with the keyboard), the tour goes back to the choice -->
+        <field name="selector">.o_field_widget[name="bom_line_ids"] .o_selected_row:not(:has(.o_zdc_structure_missing))</field>
+        <field name="text_filter">М6×20</field>
+        <field name="content" type="html">
+            <p>The structure element was set by itself, from the other bills of materials using this screw.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_save" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">220</field>
+        <field name="step_type">click</field>
+        <field name="name">Save</field>
+        <field name="selector">.o_form_button_save</field>
+        <!-- saved another way (keyboard): the save button is hidden -->
+        <field name="done_selector">.o_form_status_indicator:has(&gt; .o_form_status_indicator_buttons.invisible)</field>
+        <field name="content" type="html">
+            <p>Save the bill of materials.</p>
+        </field>
+    </record>
+
+    <!-- 6. Cost by structure -->
+    <record id="tour_bom_structure_step_overview" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">230</field>
+        <field name="step_type">click</field>
+        <field name="name">BoM Overview</field>
+        <field name="selector">.o-form-buttonbox .oe_stat_button:has(.fa-bars)</field>
+        <field name="content" type="html">
+            <p>Now let's look at the overview of the bill of materials.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_costs" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">240</field>
+        <field name="step_type">info</field>
+        <field name="name">Cost by structure</field>
+        <field name="selector">.o_zdc_structure_costs</field>
+        <field name="content" type="html">
+            <p>The cost of the product, split by structure element: what the metal parts, the upholstery or the consumables cost, at a glance.</p>
+        </field>
+    </record>
+
+    <!-- 7. The order can be confirmed -->
+    <record id="tour_bom_structure_step_back_to_production" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">250</field>
+        <field name="step_type">action</field>
+        <field name="name">Back to the manufacturing order</field>
+        <field name="action_id" ref="action_structure_tour_open_production"/>
+    </record>
+    <record id="tour_bom_structure_step_update_bom" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">255</field>
+        <field name="step_type">click</field>
+        <field name="name">Update the components</field>
+        <field name="selector">.o_form_view button[name="action_update_bom"]</field>
+        <field name="optional" eval="True"/>
+        <field name="content" type="html">
+            <p>The order keeps its own copy of the components, made when it was created. The bill of materials changed since: let's update the order.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_confirm" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">260</field>
+        <field name="step_type">click</field>
+        <field name="name">Confirm the order</field>
+        <field name="selector">.o_form_view button[name="action_confirm"]</field>
+        <field name="content" type="html">
+            <p>The structure is complete: the order can be confirmed now.</p>
+        </field>
+    </record>
+    <record id="tour_bom_structure_step_confirmed" model="dp.presenter.step">
+        <field name="tour_id" ref="tour_bom_structure"/>
+        <field name="sequence">270</field>
+        <field name="step_type">info</field>
+        <field name="name">Confirmed</field>
+        <field name="selector">.o_form_view .o_field_widget[name="move_raw_ids"]</field>
+        <field name="content" type="html">
+            <p>The order is confirmed, and each component shows its structure element here too.</p>
+        </field>
+    </record>
+</odoo>

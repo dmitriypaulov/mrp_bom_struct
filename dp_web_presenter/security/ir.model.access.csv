@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_dp_presenter_tour_user,dp.presenter.tour user,model_dp_presenter_tour,base.group_user,1,0,0,0
+access_dp_presenter_tour_system,dp.presenter.tour system,model_dp_presenter_tour,base.group_system,1,1,1,1
+access_dp_presenter_step_user,dp.presenter.step user,model_dp_presenter_step,base.group_user,1,0,0,0
+access_dp_presenter_step_system,dp.presenter.step system,model_dp_presenter_step,base.group_system,1,1,1,1
+access_dp_presenter_tour_user_user,dp.presenter.tour.user user,model_dp_presenter_tour_user,base.group_user,1,0,0,0
+access_dp_presenter_tour_user_system,dp.presenter.tour.user system,model_dp_presenter_tour_user,base.group_system,1,1,1,1

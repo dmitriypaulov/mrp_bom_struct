@@ -1,0 +1,367 @@
+# Ukrainian translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* zdc_mrp_bom_struct_tour
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260926\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 23:47+0000\n"
+"PO-Revision-Date: 2026-12-10 23:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.tour,finish_message:zdc_mrp_bom_struct_tour.tour_bom_structure
+msgid ""
+"<b>Well done!</b> The structure is complete and the order is confirmed."
+msgstr "<b>Чудово!</b> Структуру заповнено, а замовлення підтверджено."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_find_line
+msgid "A click on an entry scrolls to its line and makes it flash."
+msgstr "Клацання на записі прокручує до його рядка та підсвічує його."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_production
+msgid "A manufacturing order"
+msgstr "Замовлення на виробництво"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_add_line
+msgid "Add a component"
+msgstr "Додайте компонент"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_blocked
+msgid ""
+"An order cannot be confirmed while the structure of its bill of materials is"
+" incomplete. The message names the bill of materials and the number of lines"
+" to complete."
+msgstr "Замовлення не можна підтвердити, доки структура його специфікації неповна. Повідомлення називає специфікацію та кількість рядків, які треба заповнити."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_back_to_production
+msgid "Back to the manufacturing order"
+msgstr "Назад до замовлення на виробництво"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_overview
+msgid "BoM Overview"
+msgstr "Огляд специфікації"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_type_product
+msgid "Choose the component"
+msgstr "Оберіть компонент"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_close_message
+msgid "Close the message and open the bill of materials."
+msgstr "Закрийте повідомлення та відкрийте специфікацію."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_complete
+msgid "Complete"
+msgstr "Заповнено"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_list
+msgid "Completion at a glance"
+msgstr "Заповненість з першого погляду"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_bar
+msgid "Completion bar"
+msgstr "Шкала заповненості"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_confirm
+msgid "Confirm the order"
+msgstr "Підтвердіть замовлення"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_blocked
+msgid "Confirmation blocked"
+msgstr "Підтвердження заблоковано"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_confirmed
+msgid "Confirmed"
+msgstr "Підтверджено"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_costs
+msgid "Cost by structure"
+msgstr "Собівартість за структурою"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_complete
+msgid ""
+"Every line has a structure element: the bar is complete and the banner is "
+"gone."
+msgstr "Кожен рядок має елемент структури: шкала заповнена, а банер зник."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_banner
+msgid "Everything in one place"
+msgstr "Усе в одному місці"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_autofill
+msgid "Fill in automatically"
+msgstr "Заповнити автоматично"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_auto_structure
+msgid "Filled in for you"
+msgstr "Заповнено за вас"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_find_line
+msgid "Find a line"
+msgstr "Знайдіть рядок"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.tour,description:zdc_mrp_bom_struct_tour.tour_bom_structure
+msgid ""
+"Find the bills of materials with an incomplete structure, complete them in a"
+" few clicks and see the cost of a product by structure."
+msgstr "Знайдіть специфікації з неповною структурою, заповніть їх кількома клацаннями та подивіться собівартість виробу за структурою."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:ir.actions.server,name:zdc_mrp_bom_struct_tour.action_structure_tour_open_bom
+msgid "Guided Tour: Open the Demo Bill of Materials"
+msgstr "Веб-тур: відкрити демонстраційну специфікацію"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:ir.actions.server,name:zdc_mrp_bom_struct_tour.action_structure_tour_open_production
+msgid "Guided Tour: Open the Demo Manufacturing Order"
+msgstr "Веб-тур: відкрити демонстраційне замовлення на виробництво"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:ir.actions.server,name:zdc_mrp_bom_struct_tour.action_structure_tour_start
+msgid "Guided Tour: Prepare the Demo Chair"
+msgstr "Веб-тур: підготувати демонстраційний стілець"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_confirm_blocked
+msgid "Let's confirm it"
+msgstr "Підтвердимо його"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_close_message
+msgid "Let's fix it"
+msgstr "Виправимо це"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_confirm_blocked
+msgid "Let's try to confirm the order anyway."
+msgstr "Спробуємо все одно підтвердити замовлення."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_red_lines
+msgid "Lines to complete"
+msgstr "Рядки для заповнення"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_suggestion
+msgid ""
+"Next to each entry: the element used for the same component in the other "
+"bills of materials. A click applies it."
+msgstr "Біля кожного запису — елемент, який використовують для цього компонента в інших специфікаціях. Клацання застосовує його."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_overview
+msgid "Now let's look at the overview of the bill of materials."
+msgstr "Тепер подивимося на огляд специфікації."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:product.template,name:zdc_mrp_bom_struct_tour.product_tour_chair
+msgid "Office Chair “Tour”"
+msgstr "Стілець офісний «Тур»"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_bar
+msgid ""
+"One segment per element, sized by its number of lines; the red one counts "
+"the lines without structure. A click on a segment shows its lines."
+msgstr "Один сегмент на елемент, за кількістю його рядків; червоний рахує рядки без структури. Клацання на сегменті показує його рядки."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_open_bom
+msgid "Open the bill of materials"
+msgstr "Відкрити специфікацію"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_open_production
+msgid "Open the manufacturing order"
+msgstr "Відкрити замовлення на виробництво"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_autofill
+msgid "Or apply all the suggestions at once."
+msgstr "Або застосуйте всі пропозиції одразу."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_product_group
+msgid "Product group"
+msgstr "Належність до продукту"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_save
+msgid "Save"
+msgstr "Зберегти"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_save
+msgid "Save the bill of materials."
+msgstr "Збережіть специфікацію."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_type_product
+msgid "Search the screw by its name and size."
+msgstr "Знайдіть гвинт за назвою та розміром."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_select_product
+msgid "Select it"
+msgstr "Оберіть його"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_select_product
+msgid "Select the screw in the list."
+msgstr "Оберіть гвинт у списку."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.tour,name:zdc_mrp_bom_struct_tour.tour_bom_structure
+msgid "Structure of Bills of Materials"
+msgstr "Структура специфікацій"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_welcome
+msgid "Structure of bills of materials"
+msgstr "Структура специфікацій"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_suggestion
+msgid "Suggestions"
+msgstr "Пропозиції"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_add_line
+msgid "Suggestions work for new lines too. Let's add a screw."
+msgstr "Пропозиції працюють і для нових рядків. Додамо гвинт."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_list
+msgid ""
+"The <b>Structure</b> column shows how complete the structure of every bill "
+"of materials is. The red part counts the components without a structure "
+"element."
+msgstr "Колонка <b>Структура</b> показує, наскільки заповнена структура кожної специфікації. Червона частина — це компоненти без елемента структури."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_banner
+msgid ""
+"The banner above the tabs lists the lines to complete, with their number and"
+" their component."
+msgstr "Банер над вкладками перелічує рядки для заповнення з їхнім номером і компонентом."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_product_group
+msgid ""
+"The bill of materials belongs to a <b>product group</b>, here office chairs."
+" The group lists the structure elements its components can be assigned to."
+msgstr "Специфікація має <b>належність до продукту</b>, тут — офісні стільці. Вона визначає елементи структури, до яких можна віднести компоненти."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_welcome
+msgid ""
+"The components of a bill of materials are split by <b>structure "
+"elements</b>: metal parts, upholstery, consumables..."
+msgstr "Компоненти специфікації розподіляються за <b>елементами структури</b>: металеві вироби, оббивка, розхідні матеріали..."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_costs
+msgid ""
+"The cost of the product, split by structure element: what the metal parts, "
+"the upholstery or the consumables cost, at a glance."
+msgstr "Собівартість виробу за елементами структури: скільки коштують металеві вироби, оббивка чи розхідні матеріали — з першого погляду."
+
+#. module: zdc_mrp_bom_struct_tour
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct_tour/models/mrp_bom.py:0
+msgid ""
+"The guided tour plays on its demo chair, which is installed with the demo "
+"data."
+msgstr "Веб-тур працює з власним демонстраційним стільцем, який встановлюється разом із демонстраційними даними."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_red_lines
+msgid ""
+"The lines without a structure element are highlighted in red, so they cannot"
+" go unnoticed."
+msgstr "Рядки без елемента структури виділено червоним, тож їх неможливо не помітити."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_confirmed
+msgid ""
+"The order is confirmed, and each component shows its structure element here "
+"too."
+msgstr "Замовлення підтверджено, і кожен компонент показує свій елемент структури й тут."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_update_bom
+msgid ""
+"The order keeps its own copy of the components, made when it was created. "
+"The bill of materials changed since: let's update the order."
+msgstr "Замовлення зберігає власну копію компонентів, зроблену під час його створення. Відтоді специфікація змінилася: оновимо замовлення."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_auto_structure
+msgid ""
+"The structure element was set by itself, from the other bills of materials "
+"using this screw."
+msgstr "Елемент структури встановився сам — з інших специфікацій, де використовується цей гвинт."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_confirm
+msgid "The structure is complete: the order can be confirmed now."
+msgstr "Структура заповнена: тепер замовлення можна підтвердити."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_production
+msgid ""
+"This order produces the demo chair. Three components of its bill of "
+"materials have no structure element yet."
+msgstr "Це замовлення виготовляє демонстраційний стілець. Три компоненти його специфікації ще не мають елемента структури."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_welcome
+msgid ""
+"This tour shows how an incomplete structure is found and completed in a few "
+"clicks: you make them yourself, on a demo chair of its own. Press "
+"<b>Autoplay</b> to sit back and watch instead."
+msgstr "Цей тур показує, як знайти й заповнити неповну структуру кількома клацаннями: ви робите їх самі, на власному демонстраційному стільці туру. Натисніть <b>Автовідтворення</b>, якщо хочете просто дивитися."
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_unfold
+msgid "Unfold the list"
+msgstr "Розгорніть список"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_update_bom
+msgid "Update the components"
+msgstr "Оновіть компоненти"
+
+#. module: zdc_mrp_bom_struct_tour
+#: model_terms:dp.presenter.step,content:zdc_mrp_bom_struct_tour.tour_bom_structure_step_unfold
+msgid ""
+"With more than two lines to complete, the list is folded. Let's unfold it."
+msgstr "Якщо рядків для заповнення більше двох, список згорнуто. Розгорнемо його."

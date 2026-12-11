@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Actions run by the steps of the tour: they reset and open the demo chair -->
+    <record id="action_structure_tour_start" model="ir.actions.server">
+        <field name="name">Guided Tour: Prepare the Demo Chair</field>
+        <field name="model_id" ref="mrp.model_mrp_bom"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_structure_tour_start()</field>
+    </record>
+
+    <record id="action_structure_tour_open_bom" model="ir.actions.server">
+        <field name="name">Guided Tour: Open the Demo Bill of Materials</field>
+        <field name="model_id" ref="mrp.model_mrp_bom"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_structure_tour_open_bom()</field>
+    </record>
+
+    <record id="action_structure_tour_open_production" model="ir.actions.server">
+        <field name="name">Guided Tour: Open the Demo Manufacturing Order</field>
+        <field name="model_id" ref="mrp.model_mrp_bom"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_structure_tour_open_production()</field>
+    </record>
+</odoo>

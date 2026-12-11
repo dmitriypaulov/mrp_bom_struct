@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- The inputs are re-mounted (t-key) when a change is cancelled,
+         so they show the value of the record again. -->
+    <t t-name="zdc_mrp_bom_struct.StructureToggleField" t-inherit="web.BooleanToggleField" t-inherit-mode="primary">
+        <xpath expr="//CheckBox" position="attributes">
+            <attribute name="t-key">resetState.revision</attribute>
+        </xpath>
+    </t>
+
+    <t t-name="zdc_mrp_bom_struct.StructureRadioField" t-inherit="web.RadioField" t-inherit-mode="primary">
+        <xpath expr="//div[@role='radiogroup']" position="attributes">
+            <attribute name="t-key">resetState.revision</attribute>
+        </xpath>
+    </t>
+
+    <t t-name="zdc_mrp_bom_struct.StructureMany2OneField" t-inherit="web.Many2OneField" t-inherit-mode="primary">
+        <xpath expr="//Many2One" position="attributes">
+            <attribute name="t-key">resetState.revision</attribute>
+        </xpath>
+    </t>
+
+    <!-- Structure cell of the BoM lines -->
+    <t t-name="zdc_mrp_bom_struct.StructureLineMany2OneField">
+        <t t-if="props.readonly">
+            <span t-if="value"
+                  t-attf-class="o_tag o_badge badge rounded-pill mw-100 text-truncate o_tag_color_{{ colorIndex }}"
+                  t-att-title="value.display_name"
+                  t-esc="value.display_name"/>
+            <span t-elif="isMissing" class="o_zdc_structure_missing badge rounded-pill text-bg-danger"
+                  title="Select the structure element of this component">
+                <i class="fa fa-exclamation-circle me-1" role="img" aria-hidden="true"/>Not set
+            </span>
+        </t>
+        <div t-else="" t-att-class="{ 'o_zdc_structure_missing': isMissing }">
+            <Many2One t-props="m2oProps"/>
+        </div>
+    </t>
+
+    <!-- Banner above the tabs of the BoM -->
+    <t t-name="zdc_mrp_bom_struct.StructureIssuesField">
+        <div t-if="issues.length" t-ref="root" class="o_zdc_structure_banner alert alert-danger d-flex gap-3 mb-3" role="alert">
+            <i class="fa fa-exclamation-triangle fa-lg mt-1" role="img" aria-hidden="true"/>
+            <div class="flex-grow-1 min-w-0">
+                <div class="d-flex align-items-start gap-2 mb-1">
+                    <div class="fw-bold me-auto" t-esc="title"/>
+                    <button t-if="suggestedIssues.length" type="button"
+                            class="o_zdc_structure_autofill btn btn-sm flex-shrink-0"
+                            title="Use the elements chosen for these components in the other bills of materials"
+                            t-on-click="() => this.applySuggestions(suggestedIssues)">
+                        <i class="fa fa-magic me-1" role="img" aria-hidden="true"/>
+                        <span>Fill in automatically</span>
+                        <span class="o_zdc_structure_autofill_count ms-1" t-esc="suggestedIssues.length"/>
+                    </button>
+                </div>
+                <div class="d-flex align-items-start gap-2">
+                    <ul class="list-unstyled mb-0 flex-grow-1 min-w-0">
+                        <li t-foreach="visibleIssues" t-as="issue" t-key="issue.line">
+                            <t t-call="zdc_mrp_bom_struct.StructureIssue"/>
+                        </li>
+                    </ul>
+                    <button t-if="isCollapsible" type="button"
+                            class="o_zdc_structure_toggle btn btn-sm flex-shrink-0"
+                            t-att-class="{ 'o_expanded': state.expanded }"
+                            t-att-aria-expanded="state.expanded ? 'true' : 'false'"
+                            t-on-click="toggle">
+                        <span t-esc="toggleLabel"/>
+                        <i class="fa fa-chevron-down o_zdc_structure_chevron ms-1" role="img" aria-hidden="true"/>
+                    </button>
+                </div>
+                <!-- folded entries: the height is animated with grid-template-rows -->
+                <div t-if="isCollapsible" class="o_zdc_structure_more"
+                     t-att-class="{ 'o_expanded': state.expanded }" t-att-inert="!state.expanded">
+                    <ul class="list-unstyled mb-0">
+                        <li t-foreach="foldedIssues" t-as="issue" t-key="issue.line" t-att-style="revealStyle(issue_index)">
+                            <t t-call="zdc_mrp_bom_struct.StructureIssue"/>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- One entry of the banner: link to the line and the suggested element -->
+    <t t-name="zdc_mrp_bom_struct.StructureIssue">
+        <a href="#" class="o_zdc_structure_issue link-danger" title="Show the line"
+           t-on-click.prevent="() => this.onClickIssue(issue)">
+            <span class="badge rounded-pill text-bg-danger me-2" t-esc="'#' + issue.line"/>
+            <t t-esc="issue.message"/>
+        </a>
+        <button t-if="issue.suggestion" type="button"
+                t-attf-class="o_zdc_structure_suggestion o_tag badge rounded-pill ms-2 o_tag_color_{{ issue.suggestion.color or 0 }}"
+                title="Apply this suggestion"
+                t-on-click="() => this.applySuggestions([issue])">
+            <i class="fa fa-magic me-1" role="img" aria-hidden="true"/>
+            <t t-esc="issue.suggestion.name"/>
+        </button>
+    </t>
+
+    <!-- Completion of the structure, split by element -->
+    <t t-name="zdc_mrp_bom_struct.StructureBarField">
+        <div t-ref="root" class="o_zdc_structure_bar d-flex align-items-center gap-2"
+             t-att-class="{ 'o_zdc_structure_bar_complete': isComplete }">
+            <div class="o_zdc_structure_bar_track flex-grow-1" role="img" t-att-aria-label="ariaLabel">
+                <div t-foreach="segments" t-as="segment" t-key="segment.key"
+                     class="o_zdc_structure_bar_segment" t-att-class="segment.className"
+                     t-att-style="'flex-grow: ' + segment.count"
+                     t-att-data-tooltip="segment.tooltip"
+                     t-on-click="() => this.onClickSegment(segment)"/>
+            </div>
+            <span class="o_zdc_structure_bar_value text-nowrap">
+                <i t-if="isComplete" class="fa fa-check-circle me-1" role="img" aria-hidden="true"/>
+                <t t-esc="percentLabel"/>
+            </span>
+        </div>
+    </t>
+
+</templates>

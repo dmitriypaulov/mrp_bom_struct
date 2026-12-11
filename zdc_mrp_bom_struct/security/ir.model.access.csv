@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mrp_structure_product_user,mrp.structure.product.user,model_mrp_structure_product,mrp.group_mrp_user,1,0,0,0
+access_mrp_structure_product_stock_user,mrp.structure.product.stock.user,model_mrp_structure_product,stock.group_stock_user,1,0,0,0
+access_mrp_structure_product_editor,mrp.structure.product.editor,model_mrp_structure_product,group_bom_structure_editor,1,1,1,1
+access_mrp_structure_element_user,mrp.structure.element.user,model_mrp_structure_element,mrp.group_mrp_user,1,0,0,0
+access_mrp_structure_element_stock_user,mrp.structure.element.stock.user,model_mrp_structure_element,stock.group_stock_user,1,0,0,0
+access_mrp_structure_element_editor,mrp.structure.element.editor,model_mrp_structure_element,group_bom_structure_editor,1,1,1,1

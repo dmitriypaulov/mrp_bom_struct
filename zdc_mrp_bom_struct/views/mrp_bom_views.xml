@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_bom_form_view_inherit_structure" model="ir.ui.view">
+        <field name="name">mrp.bom.form.inherit.zdc_mrp_bom_struct</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <!-- the radio asks for a confirmation before a type change clears the structure -->
+            <xpath expr="//field[@name='type']" position="attributes">
+                <attribute name="widget">zdc_structure_radio</attribute>
+            </xpath>
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="structure_available" invisible="1"/>
+                <field name="structure_confirm_reset" invisible="1"/>
+                <field name="structure_filled_count" invisible="1"/>
+                <field name="structure_allowed_element_ids" invisible="1"/>
+                <field name="use_structure"
+                       widget="zdc_structure_toggle"
+                       options="{'autosave': False}"
+                       invisible="type != 'normal' or (not structure_available and not use_structure)"
+                       readonly="not structure_available"/>
+                <field name="structure_product_id"
+                       widget="zdc_structure_many2one"
+                       invisible="type != 'normal' or (not structure_available and not use_structure)"
+                       readonly="not structure_available"
+                       required="use_structure"
+                       placeholder="Select the type of product..."
+                       options="{'no_quick_create': True}"/>
+                <field name="structure_breakdown"
+                       string="Structure Completion"
+                       widget="zdc_structure_bar"
+                       invisible="type != 'normal' or not use_structure"/>
+            </xpath>
+
+            <!-- list of the lines without structure, above the tabs -->
+            <xpath expr="//notebook" position="before">
+                <field name="structure_missing_count" invisible="1"/>
+                <field name="structure_issues"
+                       widget="zdc_structure_issues"
+                       nolabel="1"
+                       invisible="type != 'normal' or not use_structure or not structure_missing_count"/>
+            </xpath>
+
+            <xpath expr="//field[@name='bom_line_ids']/list/field[@name='product_id']" position="after">
+                <field name="structure_color" column_invisible="True"/>
+                <field name="structure_id"
+                       widget="zdc_structure_line_many2one"
+                       column_invisible="not parent.use_structure"
+                       domain="[('id', 'in', parent.structure_allowed_element_ids)]"
+                       options="{'no_create': True, 'no_open': True, 'color_field': 'structure_color', 'highlight_missing': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mrp_bom_line_view_form_inherit_structure" model="ir.ui.view">
+        <field name="name">mrp.bom.line.form.inherit.zdc_mrp_bom_struct</field>
+        <field name="model">mrp.bom.line</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_line_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="structure_id" invisible="not structure_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mrp_bom_tree_view_inherit_structure" model="ir.ui.view">
+        <field name="name">mrp.bom.list.inherit.zdc_mrp_bom_struct</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="use_structure" column_invisible="True"/>
+                <field name="structure_product_id" optional="show"/>
+                <field name="structure_breakdown" string="Structure"
+                       widget="zdc_structure_bar" optional="show" width="180px"
+                       invisible="not use_structure"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mrp_bom_filter_inherit_structure" model="ir.ui.view">
+        <field name="name">mrp.bom.search.inherit.zdc_mrp_bom_struct</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.view_mrp_bom_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='bom_line_ids']" position="after">
+                <field name="structure_product_id"/>
+                <field name="bom_line_ids" string="Structure Element"
+                       filter_domain="[('bom_line_ids.structure_id.complete_name', 'ilike', self)]"/>
+            </xpath>
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter string="With Structure" name="with_structure" domain="[('use_structure', '=', True)]"/>
+                <filter string="Incomplete Structure" name="incomplete_structure"
+                        domain="[('use_structure', '=', True), ('bom_line_ids', 'any', [('structure_id', '=', False)])]"/>
+                <separator/>
+            </xpath>
+            <xpath expr="//filter[@name='group_by_type']" position="after">
+                <filter string="Product Group" name="group_by_structure_product" context="{'group_by': 'structure_product_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

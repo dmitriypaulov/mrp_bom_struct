@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_mrp_bom_structure"
+              name="BoM Structure"
+              parent="mrp.menu_mrp_configuration"
+              sequence="45">
+        <menuitem id="menu_mrp_structure_product"
+                  name="Product Groups"
+                  action="mrp_structure_product_action"
+                  sequence="10"/>
+        <menuitem id="menu_mrp_structure_element"
+                  name="Structure Elements"
+                  action="mrp_structure_element_action"
+                  sequence="20"/>
+    </menuitem>
+</odoo>

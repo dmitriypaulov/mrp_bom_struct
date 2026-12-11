@@ -1,0 +1,442 @@
+// Web Presenter: spotlight, step card, animated cursor, suggestion and picker.
+
+$o-dp-ease: cubic-bezier(.22, .61, .36, 1);
+$o-dp-dim: rgba(#0b0f19, .56);
+$o-dp-radius: .75rem;
+$o-dp-shadow: 0 1rem 3rem rgba(#000, .25), 0 0 0 1px rgba(#000, .04);
+
+@keyframes o_dp_fade_in {
+    from { opacity: 0; }
+}
+
+// never fully transparent: the content stays readable even when the browser
+// throttles the animations (background windows)
+@keyframes o_dp_card_in {
+    from {
+        opacity: .35;
+        transform: translateY(.375rem);
+    }
+}
+
+// a soft halo spreading from the spotlight, no border
+@keyframes o_dp_glow {
+    0% { box-shadow: 0 0 0 0 rgba($primary, .55); }
+    100% { box-shadow: 0 0 0 .875rem rgba($primary, 0); }
+}
+
+@keyframes o_dp_ripple {
+    0% {
+        opacity: .9;
+        transform: scale(.2);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.6);
+    }
+}
+
+@keyframes o_dp_timer {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes o_dp_tap {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-3px); }
+}
+
+@keyframes o_dp_prompt_in {
+    from {
+        opacity: 0;
+        transform: translateY(1rem) scale(.97);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Player
+// ---------------------------------------------------------------------------
+
+.o_dp_presenter {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    pointer-events: none;
+}
+
+// covers the screen but the hole (clip-path set by the component)
+.o_dp_presenter_blocker {
+    position: absolute;
+    inset: 0;
+    pointer-events: auto;
+}
+
+.o_dp_presenter_backdrop {
+    position: absolute;
+    inset: 0;
+    background: $o-dp-dim;
+}
+
+.o_dp_presenter_hole {
+    position: absolute;
+    border-radius: .5rem;
+    pointer-events: auto;
+    box-shadow: 0 0 0 200vmax $o-dp-dim;
+
+    // the user clicks or types in the element: let the events through, and glow
+    &.o_dp_presenter_hole_clickable {
+        pointer-events: none;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            animation: o_dp_glow 1.8s $o-dp-ease infinite;
+        }
+    }
+
+    // its element is gone (closed dialog, other page): the spotlight closes on
+    // its center, the card stays in place until the next step
+    &.o_dp_presenter_hole_lost {
+        transition: top .3s $o-dp-ease, left .3s $o-dp-ease, width .3s $o-dp-ease, height .3s $o-dp-ease;
+    }
+}
+
+.o_dp_presenter_morphing {
+    .o_dp_presenter_hole {
+        transition: top .45s $o-dp-ease, left .45s $o-dp-ease, width .45s $o-dp-ease, height .45s $o-dp-ease;
+    }
+
+    .o_dp_presenter_card {
+        transition: top .45s $o-dp-ease, left .45s $o-dp-ease;
+    }
+}
+
+.o_dp_presenter_card {
+    position: absolute;
+    pointer-events: auto;
+    border: 0;
+    border-radius: $o-dp-radius;
+    box-shadow: $o-dp-shadow;
+
+    &.o_dp_presenter_card_center {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .card-body {
+        padding: 1rem 1.125rem .875rem;
+        animation: o_dp_card_in .35s $o-dp-ease both;
+    }
+
+    .card-footer {
+        position: relative;
+        overflow: hidden;
+        padding: .625rem 1.125rem;
+        background: transparent;
+        border-top: 1px solid $border-color;
+        border-radius: 0 0 $o-dp-radius $o-dp-radius;
+    }
+}
+
+.o_dp_presenter_card_arrow {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background-color: var(--card-bg, #{$white});
+    transform: rotate(45deg);
+
+    .o_dp_presenter_card_bottom > & {
+        top: -7px;
+        margin-left: -7px;
+    }
+
+    .o_dp_presenter_card_top > & {
+        bottom: -7px;
+        margin-left: -7px;
+    }
+
+    .o_dp_presenter_card_right > & {
+        left: -7px;
+        margin-top: -7px;
+    }
+
+    .o_dp_presenter_card_left > & {
+        right: -7px;
+        margin-top: -7px;
+    }
+}
+
+// as tall as the rounded corners of the card, so they clip the thin bar
+.o_dp_presenter_progress {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: $o-dp-radius;
+    overflow: hidden;
+    border-radius: $o-dp-radius $o-dp-radius 0 0;
+    pointer-events: none;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 3px;
+        background: rgba($primary, .12);
+    }
+}
+
+.o_dp_presenter_progress_bar {
+    position: relative;
+    height: 3px;
+    background: $primary;
+    transition: width .45s $o-dp-ease;
+}
+
+.o_dp_presenter_card_header {
+    font-size: .75rem;
+    color: $text-muted;
+}
+
+.o_dp_presenter_tour_name {
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.o_dp_presenter_counter {
+    padding: .0625rem .5rem;
+    border-radius: 1rem;
+    background: rgba($primary, .1);
+    color: $primary;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.o_dp_presenter_close {
+    padding: 0;
+    color: $text-muted;
+    line-height: 1;
+
+    &:hover {
+        color: $body-color;
+    }
+}
+
+.o_dp_presenter_title {
+    margin-bottom: .375rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.o_dp_presenter_content {
+    font-size: .875rem;
+    line-height: 1.55;
+
+    p:last-child,
+    ul:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.o_dp_presenter_hint {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .625rem;
+    font-size: .8125rem;
+    font-weight: 500;
+    color: $primary;
+
+    i {
+        animation: o_dp_tap 1.4s ease-in-out infinite;
+    }
+}
+
+.o_dp_presenter_waiting {
+    color: $text-muted;
+    animation: o_dp_fade_in .2s .5s both;
+}
+
+.o_dp_presenter_timer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    background: $primary;
+    animation: o_dp_timer linear forwards;
+}
+
+// Outside the overlay of the presenter (z-index of a modal), so the cursor
+// stays visible on the autocompletes and popovers it clicks.
+.o_dp_presenter_cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: $zindex-tooltip + 1;
+    margin: -3px 0 0 -5px;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(#000, .35));
+    transition: transform .75s cubic-bezier(.65, 0, .35, 1);
+
+    svg {
+        transition: transform .1s;
+
+        path {
+            fill: $white;
+            stroke: #1f2937;
+            stroke-width: 1.4;
+            stroke-linejoin: round;
+        }
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 5px;
+        width: 2rem;
+        height: 2rem;
+        margin: -1rem 0 0 -1rem;
+        border-radius: 50%;
+        background: rgba($primary, .4);
+        opacity: 0;
+    }
+
+    &.o_dp_presenter_cursor_clicking {
+        svg {
+            transform: scale(.85);
+        }
+
+        &::after {
+            animation: o_dp_ripple .5s ease-out;
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Suggestion and list of the tours
+// ---------------------------------------------------------------------------
+
+.o_dp_presenter_prompt {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 1050;
+    width: 23rem;
+    max-width: calc(100vw - 2.5rem);
+    border: 0;
+    border-radius: $o-dp-radius;
+    box-shadow: $o-dp-shadow;
+    animation: o_dp_prompt_in .5s $o-dp-ease both;
+}
+
+.o_dp_presenter_prompt_icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: rgba($primary, .12);
+    color: $primary;
+
+    .o_dp_presenter_compass {
+        display: block;
+    }
+}
+
+.o_dp_presenter_prompt_question {
+    line-height: 1.45;
+}
+
+// ---------------------------------------------------------------------------
+// Element picker
+// ---------------------------------------------------------------------------
+
+.o_dp_presenter_picker {
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    pointer-events: none;
+}
+
+.o_dp_presenter_picker_bar {
+    position: absolute;
+    top: .75rem;
+    left: 50%;
+    width: 54rem;
+    max-width: calc(100vw - 1.5rem);
+    transform: translateX(-50%);
+    pointer-events: auto;
+    border: 0;
+    border-radius: $o-dp-radius;
+    box-shadow: $o-dp-shadow;
+    animation: o_dp_fade_in .25s $o-dp-ease both;
+
+    .card-body {
+        padding: .625rem .875rem .375rem;
+    }
+}
+
+.o_dp_presenter_picker_input {
+    flex: 1 1 auto;
+    min-width: 10rem;
+}
+
+.o_dp_presenter_picker_hint {
+    padding: 0 .875rem .625rem 2.75rem;
+    font-size: .8rem;
+    color: $text-muted;
+}
+
+.o_dp_presenter_picker_hover {
+    position: absolute;
+    border: 2px solid $primary;
+    border-radius: 4px;
+    background: rgba($primary, .12);
+    transition: all .08s ease-out;
+}
+
+.o_dp_presenter_picker_label {
+    position: absolute;
+    left: -2px;
+    bottom: 100%;
+    max-width: 40rem;
+    margin-bottom: 4px;
+    padding: .125rem .375rem;
+    overflow: hidden;
+    border-radius: 4px;
+    background: $primary;
+    color: $white;
+    font-family: $font-family-monospace;
+    font-size: .75rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.o_dp_presenter_picker_match {
+    position: absolute;
+    border-radius: 3px;
+    outline: 2px dashed rgba($success, .9);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_dp_presenter,
+    .o_dp_presenter_prompt,
+    .o_dp_presenter_picker {
+        *,
+        *::before,
+        *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+
+    .o_dp_presenter_prompt {
+        animation: none;
+    }
+}

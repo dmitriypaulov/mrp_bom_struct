@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_structure_product_view_list" model="ir.ui.view">
+        <field name="name">mrp.structure.product.list</field>
+        <field name="model">mrp.structure.product</field>
+        <field name="arch" type="xml">
+            <list string="Product Groups">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="element_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="bom_count" string="BoMs" optional="show" width="120px"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="active" widget="boolean_toggle" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mrp_structure_product_view_form" model="ir.ui.view">
+        <field name="name">mrp.structure.product.form</field>
+        <field name="model">mrp.structure.product</field>
+        <field name="arch" type="xml">
+            <form string="Product Group">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_boms" type="object" class="oe_stat_button"
+                                icon="fa-flask" invisible="not bom_count">
+                            <field name="bom_count" widget="statinfo" string="BoMs"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Office chair"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="active" widget="boolean_toggle" options="{'autosave': False}"/>
+                            <field name="color" widget="color_picker"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" placeholder="Shared between companies"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Structure Elements" name="structure_elements">
+                            <field name="element_ids" context="{'default_company_id': company_id}">
+                                <list>
+                                    <field name="complete_name" string="Element"/>
+                                    <field name="product_ids" string="Also Used In" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                                    <field name="child_ids" string="Sub-elements" widget="many2many_tags" optional="hide"/>
+                                    <field name="active" widget="boolean_toggle" readonly="1" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="note" placeholder="Internal notes about this product structure..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="mrp_structure_product_view_search" model="ir.ui.view">
+        <field name="name">mrp.structure.product.search</field>
+        <field name="model">mrp.structure.product</field>
+        <field name="arch" type="xml">
+            <search string="Product Groups">
+                <field name="name"/>
+                <field name="element_ids"/>
+                <filter string="Used in BoMs" name="used" domain="[('bom_ids', '!=', False)]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Company" name="group_by_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="mrp_structure_product_action" model="ir.actions.act_window">
+        <field name="name">Product Groups</field>
+        <field name="res_model">mrp.structure.product</field>
+        <field name="path">bom-structure-products</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="mrp_structure_product_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a product group
+            </p><p>
+                A product group describes a type of product, e.g. "Office chair",
+                and lists the structure elements its components are split into.
+            </p>
+        </field>
+    </record>
+</odoo>

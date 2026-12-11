@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="dp_web_presenter.TourPlayer">
+        <t t-set="cardLayout" t-value="layout"/>
+        <div class="o_dp_presenter" t-att-class="{'o_dp_presenter_morphing': state.morphing}" t-on-click="onRootClick">
+            <div class="o_dp_presenter_blocker" t-att-style="blockerStyle" t-on-wheel="onWheel"/>
+            <div t-if="state.rect" class="o_dp_presenter_hole" t-att-style="holeStyle"
+                 t-att-class="{'o_dp_presenter_hole_clickable': holeClickable, 'o_dp_presenter_hole_lost': state.lost}"
+                 t-on-wheel="onWheel"/>
+            <div t-else="" class="o_dp_presenter_backdrop"/>
+
+            <!-- Out of the overlay layer: the cursor stays above the autocompletes and popovers -->
+            <t t-portal="'.o-main-components-container'">
+                <div t-if="state.cursor" class="o_dp_presenter_cursor" t-att-style="cursorStyle"
+                     t-att-class="{'o_dp_presenter_cursor_clicking': state.cursor.clicking}">
+                    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                        <path d="M5 2.5v17.2l4.6-4.4 3.1 6.9 3-1.4-3.1-6.8h6.3z"/>
+                    </svg>
+                </div>
+            </t>
+
+            <div t-ref="card" role="dialog" t-att-aria-label="props.tour.name"
+                 t-attf-class="o_dp_presenter_card card o_dp_presenter_card_{{ cardLayout.placement }}"
+                 t-att-style="cardLayout.style">
+                <div t-if="cardLayout.arrow" class="o_dp_presenter_card_arrow" t-att-style="cardLayout.arrow"/>
+                <div class="o_dp_presenter_progress">
+                    <div class="o_dp_presenter_progress_bar" t-attf-style="width: {{ progress }}%;"/>
+                </div>
+                <div class="card-body" t-key="state.index + '-' + state.phase">
+                    <div class="o_dp_presenter_card_header d-flex align-items-center mb-2">
+                        <span class="o_dp_presenter_tour_name text-truncate me-auto" t-esc="props.tour.name"/>
+                        <span class="o_dp_presenter_counter ms-2" t-esc="counter"/>
+                        <button class="btn btn-link o_dp_presenter_close ms-2" t-on-click="stop"
+                                title="Stop the tour (Esc)" aria-label="Stop the tour">
+                            <i class="oi oi-close"/>
+                        </button>
+                    </div>
+                    <t t-if="state.phase === 'missing'">
+                        <h5 class="o_dp_presenter_title">This step cannot be shown</h5>
+                        <p class="o_dp_presenter_content mb-0">
+                            Its element is not on the page. The page may differ from what the
+                            tour expects: try again, or skip the step.
+                        </p>
+                    </t>
+                    <t t-elif="isWaiting">
+                        <div class="o_dp_presenter_waiting d-flex align-items-center gap-2">
+                            <i class="fa fa-circle-o-notch fa-spin"/>
+                            <span>Just a moment...</span>
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <h5 t-if="step.title" class="o_dp_presenter_title" t-esc="step.title"/>
+                        <div t-if="step.content" class="o_dp_presenter_content" t-out="content"/>
+                        <div t-if="userActs" class="o_dp_presenter_hint">
+                            <t t-if="step.type === 'click'">
+                                <i class="fa fa-hand-pointer-o"/>
+                                <span>Click the highlighted element to continue.</span>
+                            </t>
+                            <t t-else="">
+                                <i class="fa fa-keyboard-o"/>
+                                <span><t t-esc="fillHint.before"/><b t-esc="step.value"/><t t-esc="fillHint.after"/></span>
+                            </t>
+                        </div>
+                    </t>
+                </div>
+                <div class="card-footer d-flex align-items-center gap-2">
+                    <button t-if="state.phase !== 'missing'" class="btn btn-sm text-nowrap o_dp_presenter_autoplay"
+                            t-att-class="state.autoplay ? 'btn-primary' : 'btn-secondary'"
+                            t-on-click="toggleAutoplay"
+                            t-att-title="autoplayTitle">
+                        <i t-attf-class="fa {{ state.autoplay ? 'fa-pause' : 'fa-play' }} me-1"/>
+                        <span>Autoplay</span>
+                    </button>
+                    <div class="me-auto"/>
+                    <t t-if="state.phase === 'missing'">
+                        <button class="btn btn-sm btn-secondary text-nowrap" t-on-click="skip">Skip</button>
+                        <button class="btn btn-sm btn-primary text-nowrap" t-on-click="retry">Try Again</button>
+                    </t>
+                    <t t-else="">
+                        <button t-if="previousIndex !== null" class="btn btn-sm btn-secondary" t-on-click="back"
+                                t-att-disabled="state.phase !== 'showing'"
+                                title="Previous step" aria-label="Previous step">
+                            <i class="oi oi-arrow-left"/>
+                        </button>
+                        <button t-if="showPrimary" t-ref="primary" class="btn btn-sm btn-primary text-nowrap o_dp_presenter_primary"
+                                t-att-disabled="state.phase !== 'showing'" t-on-click="next">
+                            <t t-esc="primaryLabel"/>
+                            <i t-if="!(isLast and step.type === 'info')" class="oi oi-arrow-right ms-1"/>
+                        </button>
+                    </t>
+                    <div t-if="state.autoplayDuration" t-key="'timer-' + state.index"
+                         class="o_dp_presenter_timer" t-attf-style="animation-duration: {{ state.autoplayDuration }}ms;"/>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
