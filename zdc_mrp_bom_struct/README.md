@@ -158,9 +158,11 @@ instead (see [Configuration](#configuration)).
 A BoM can always be saved, even when some lines have no structure. Those lines
 are highlighted in red directly in the form, before saving, and a banner above
 the tabs lists them: *Line No. 3, component [name] has no value in the "Structure"
-column.* Clicking an entry scrolls to the line and makes it blink. With more
-than two entries the banner shows the first one and folds the others behind an
-"N more" button that expands it with an animation.
+column.* Clicking an entry scrolls to the line and makes it blink, after
+opening its page when the components tab has several pages. The lines are
+numbered in the order of the tab. With more than two entries the banner shows
+the first one and folds the others behind an "N more" button that expands it
+with an animation.
 
 ### Suggested values
 
@@ -178,7 +180,8 @@ materials:
 * components added with the **Catalog** button get the same value;
 * in the banner, an entry with a known value shows it as a colored chip:
   clicking the chip applies it to this line, and **Fill in automatically (N)**
-  applies all the proposals at once. The filled lines blink green.
+  applies all the proposals at once, on every page of the components tab. The
+  filled lines blink green.
 
 Nothing is saved until **Save**, and a proposed value can be changed like any
 other. The banner and the catalog only fill lines without structure.
@@ -200,11 +203,20 @@ structure element.
 ### Manufacturing orders and reports
 
 * The structure of a BoM line is copied to the corresponding component of the
-  manufacturing order and displayed as a column of the components tab.
+  manufacturing order and displayed as a column of the components tab. While
+  the order is a draft, its components follow the changes of the BoM; once
+  the order is confirmed, they keep their structure.
 * A manufacturing order whose BoM has lines without structure cannot be
-  confirmed. The error message names the BoM and the number of incomplete lines.
+  confirmed. The error message names the BoM and the number of incomplete
+  lines. Only the lines used by the produced variant count.
+* Orders confirmed automatically (make to order, reordering rules) are not
+  blocked either: an order with an incomplete structure stays in draft, the
+  procurement goes on, and an *Incomplete BoM Structure* activity is
+  scheduled for the responsible of the order (or of the product). It is
+  removed once the order is confirmed.
 * The **BoM Overview** report shows a "Structure" column, sub-assemblies
-  included.
+  included. When a component appears on several lines, the report shows it on
+  a single row: the row then shows the element of each of its lines.
 * For a BoM with a structure, the BoM Overview also shows a **Cost by
   Structure** card: the cost of the product split by element, with the
   operations and the components without structure ("Not set") on their own
@@ -225,7 +237,7 @@ every component.
 |---|---|---|
 | Structure Catalog | | Shortcuts to the product groups and the structure elements |
 | Managers Edit the Structure Catalog | on | Manufacturing managers can create and edit the catalog. When disabled, only Settings administrators can; the other users only select the values in the BoMs. |
-| Structure for Selected Products Only | off | Adds "Use Structure in BoM" to the Inventory tab of the products. Only the BoMs of the flagged products can use the structure. |
+| Structure for Selected Products Only | off | Adds "Use Structure in BoM" to the Inventory tab of the products. Only the BoMs of the flagged products can start using the structure, which is also checked on save (imports, RPC). A BoM that already used it keeps it and can turn it off; its duplicates do not get it. |
 | Confirm Before Clearing the Structure | off | Shows a dialog ("Confirm change" / "Cancel") instead of the notification when a change would clear the structure of at least one line. "Cancel" restores the previous value of the field. |
 
 Access rights: manufacturing and inventory users can read the catalog, the
@@ -282,15 +294,31 @@ Sub-elements can be referenced by their full name, e.g. `Металеві вир
   message ("BoM Structure. Values in the ...").
 * **Confirmation dialog.** When enabled, the dialog already got the user's
   confirmation, so the server clears the lines without sending the notification.
+  The product field has no dialog: a change of product that drops the
+  structure (products restriction) always sends the notification.
+* **Products restriction.** It applies when a BoM starts using the structure
+  (created with it, enabled, moved to another product). The BoMs already
+  using it when the setting is enabled keep it, so they can still be edited
+  and re-imported; a duplicate is a new BoM and does not get it.
 * **Catalog rights.** By default the catalog is edited by manufacturing
   managers and Settings administrators; one setting restricts it to
   administrators.
-* **Manufacturing orders** count every BoM line without structure, like the
-  banner of the BoM, not only the lines used by the produced variant.
-* **History.** The structure of a component is copied when the manufacturing
-  order creates its components and is not rewritten if the BoM changes later.
+* **Manufacturing orders** only count the BoM lines used by the produced
+  variant (`_skip_bom_line`), while the banner of the BoM lists all of them.
+* **Automatic confirmations** go through the standard hook
+  `stock.rule._should_auto_confirm_procurement_mo` (procurements) and a
+  context key set around `stock.warehouse.orderpoint._post_process_scheduler`
+  (reordering rules). A manual confirmation still raises the error.
+* **History.** The structure of a component is copied from its BoM line. A
+  change of the BoM line refreshes the components of the draft orders only
+  (`mrp.bom.line.write`), so the confirmed orders keep their history.
   The column `stock_move.structure_id` is created by a `pre_init_hook`, so
   installing the module does not recompute existing stock moves.
+* **Lines in the web client.** The banner and the completion bar send, for
+  each line, its number (position in the tab, by sequence) and a key: the id
+  of a saved line, or the virtual id of a new one during an onchange. The
+  widgets find the line with the key, so the page and the sorting of the list
+  do not matter.
 * **Names** are unique, case-insensitively, per level and per company, to avoid
   duplicates of shared elements.
 * **Suggestions** are computed from the saved BoM lines with one grouped
@@ -299,7 +327,11 @@ Sub-elements can be referenced by their full name, e.g. `Металеві вир
   only fill empty ones.
 * **Cost by structure** reuses the amounts already computed by the BoM
   Overview (cost of every component, operations, share of the by-products), so
-  no cost is computed twice and the card always matches the table.
+  no cost is computed twice and the card always matches the table. Each row
+  of the report keeps the cost of each of its elements
+  (`structure_parts`), merged with the row when the report merges the lines
+  of a component (`_merge_components`). The amounts are rounded with the
+  currency of the report (the company of the BoM).
 
 ## Deeper structure levels
 
@@ -332,9 +364,9 @@ create their own data, so they also run on databases without demo data:
 | File | Tests | Covers |
 |---|---|---|
 | `tests/test_structure_catalog.py` | 12 | shared elements, unique names, hierarchy, deletion and archiving rules, catalog consistency, counters |
-| `tests/test_bom_structure.py` | 20 | element/product group consistency, header rules, form onchanges and notifications, dialog mode, products restriction, banner and filter, export and import |
+| `tests/test_bom_structure.py` | 24 | element/product group consistency, header rules, form onchanges and notifications, dialog mode, products restriction (form, structure turned off, save, BoMs already using the structure and their copies), banner numbers and line keys, filter, export and import |
 | `tests/test_structure_suggestions.py` | 8 | ranking of the suggestions, shared and archived elements, line onchange, banner proposals, completion by element, catalog |
-| `tests/test_production.py` | 5 | manufacturing order confirmation, structure of the components, BoM Overview column and cost by structure |
+| `tests/test_production.py` | 10 | manufacturing order confirmation, variants, automatic confirmations (procurement, reordering rule) and their activity, structure of the components (draft and confirmed orders), BoM Overview column, merged components, cost by structure and its currency |
 | `tests/test_security.py` | 4 | catalog editing rights, multi-company rules |
 
 ```bash
@@ -348,11 +380,12 @@ otherwise `/zdc_mrp_bom_struct` is converted to a Windows path.
 ### Web client tests
 
 [static/tests/bom_structure.test.js](static/tests/bom_structure.test.js)
-contains 14 Hoot tests (the test framework of the Odoo web client) for the
+contains 19 Hoot tests (the test framework of the Odoo web client) for the
 widgets, run against a mocked server: the "Structure" cell, the
-banner (folding, reveal animation, line blinking, chips and "Fill in
-automatically" in a single onchange), the completion bar (segments,
-tooltips, rounding, click) and the confirmation dialog.
+banner (folding, reveal animation, line blinking on any page, the edited row
+being left first, and whatever the sorting, chips and "Fill in automatically"
+in a single onchange, lines of the other pages included), the completion bar
+(segments, tooltips, rounding, click) and the confirmation dialog.
 
 * In the browser, while the server is running:
   <http://localhost:8069/web/tests?id=a39ba74e&preset=desktop>
@@ -373,12 +406,15 @@ zdc_mrp_bom_struct/
 │   ├── mrp_structure_element.py     # structure elements (tree)
 │   ├── mrp_bom.py                   # BoM header: fields, onchanges, checks, banner, suggestions
 │   ├── mrp_bom_line.py              # "Structure" column, its check and suggestion
-│   ├── mrp_production.py            # confirmation check
+│   ├── mrp_production.py            # confirmation check, orders left in draft
+│   ├── stock_rule.py                # procurements: no automatic confirmation when incomplete
+│   ├── stock_orderpoint.py          # reordering rules: same
 │   ├── stock_move.py                # structure of the MO components
 │   ├── product_template.py          # "Use Structure in BoM"
 │   └── res_config_settings.py       # settings
 ├── report/
 │   └── mrp_report_bom_structure.py  # BoM Overview column and cost by structure
+├── data/                            # activity type for the orders left in draft
 ├── security/                        # groups, access rights, record rules
 ├── views/                           # forms, lists, search views, menus, settings
 ├── static/

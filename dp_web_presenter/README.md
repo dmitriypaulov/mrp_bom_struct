@@ -51,8 +51,10 @@ its animated demo).
 **The tour.** A progress bar and a counter show where the user is.
 
 * **Next** (or `→` / `Enter`) continues, `←` goes back to the previous
-  explanation, `Esc` or the cross stops the tour. Stopping half way counts as
-  "Skip": the tour comes back after the interval.
+  explanation, `Esc` or the cross stops the tour. In a field of the page,
+  `Esc` is left to the page (it closes a dropdown, discards the edited
+  line...). Stopping half way counts as "Skip": the tour comes back after the
+  interval.
 * A step that waits for a click lets the click through the spotlight only,
   which glows softly; the tour continues once the user clicked the element.
 * A step that waits for a text shows it in bold; the tour continues once the
@@ -72,7 +74,8 @@ its animated demo).
   presenter clicks and types with an animated cursor. Without autoplay the
   presenter never acts on the page: only the user does.
 * If the element of a step is not on the page (the page differs from what the
-  tour expects), the card says so and offers **Try Again** and **Skip**.
+  tour expects), or the action of an "Open an Action" step fails (for example
+  without access to it), the card says so and offers **Try Again** and **Skip**.
 * Clicks on the card or on the dimmed area never reach the page: dropdowns and
   autocompletes stay open, an edited list row is not discarded.
 * A rainbow and the final message of the tour celebrate the end.
@@ -131,14 +134,17 @@ Settings > Technical > User Interface > Guided Tours, in debug mode).
   not displayed).
 
   **Done When Displayed** and **Done When Containing** describe the result of
-  a Click or Type step: an element, and the exact value it must show. For
+  a Click or Type step (the other steps ignore them): an element, and the
+  exact value it must show. For
   example `.o_field_widget[name="product_id"]:has(.o_external_button)`
   containing `М6×20`: the field shows a chosen product (the button opening
   it is there once a value is chosen, not while a text is typed), and it is
   this one. In the lines of a list, the cell also keeps the saved value in
   its tooltip: the BoM tour waits for
-  `td[name="product_id"][data-tooltip="Гвинт М6×20"]`, whether the line is
-  edited or not.
+  `td[name="product_id"][data-tooltip$="Гвинт М6×20"]`, whether the line is
+  edited or not (`$=`, "ends with": the tooltip may start with the internal
+  reference of the product, while a longer name such as "Гвинт М6×200" does
+  not match).
   When the result is displayed, the step is done, whether the user did it
   with the keyboard, before the step, or as asked.
 
@@ -264,7 +270,7 @@ user navigates.
 
 | File | Tests | Covers |
 |---|---|---|
-| `tests/test_presenter_rules.py` | 17 | suggestion rules: first time, interval after completion and per tour, Skip, abandon, Don't ask again, per user and per tour answers, counters, hidden suggestions, tours without place or steps, place values, tour data, step constraints, Preview and picker actions, Suggest Again to Everyone, step count |
+| `tests/test_presenter_rules.py` | 18 | suggestion rules: first time, interval after completion and per tour, Skip, abandon, Don't ask again, per user and per tour answers, counters, hidden suggestions, tours without place or steps, place values, tour data, "done" condition of the Click and Type steps only, step constraints, Preview and picker actions, Suggest Again to Everyone, step count |
 | `tests/test_presenter_security.py` | 3 | read-only tours for users, own answers only, tours of other groups |
 
 ```bash
@@ -276,15 +282,16 @@ In Git Bash on Windows, prefix the command with `MSYS_NO_PATHCONV=1`.
 
 ### Web client tests
 
-[static/tests/presenter.test.js](static/tests/presenter.test.js) contains 18
+[static/tests/presenter.test.js](static/tests/presenter.test.js) contains 21
 Hoot tests: element search (texts and input values) and selector builder,
 suggestion card, player (explanations, keyboard, clicks and texts of the user,
 autoplay with the animated cursor, a list cell clicked before typing in it,
-action steps, spotlight of a vanished or changed element, results checked
-with their exact value, going back when the user went another way, missing
-and optional elements, Esc), element picker,
-and the service in a mocked web client (suggestion at the right place only,
-accepted tour played to the end, no repetition after leaving the page).
+action steps and a failing one, spotlight of a vanished or changed element,
+results checked with their exact value, going back when the user went
+another way, missing and optional elements, Esc, Esc in a field of the page),
+element picker, and the service in a mocked web client (suggestion at the
+right place only, accepted tour played to the end, no repetition after
+leaving the page, a tour started twice in a row played once).
 
 * In the browser, while the server is running:
   <http://localhost:8069/web/tests?id=c096694a&preset=desktop>

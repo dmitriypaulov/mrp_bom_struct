@@ -16,6 +16,7 @@ of that structure.
     'data': [
         'security/zdc_mrp_bom_struct_security.xml',
         'security/ir.model.access.csv',
+        'data/mail_activity_type_data.xml',
         'views/mrp_structure_element_views.xml',
         'views/mrp_structure_product_views.xml',
         'views/mrp_bom_views.xml',

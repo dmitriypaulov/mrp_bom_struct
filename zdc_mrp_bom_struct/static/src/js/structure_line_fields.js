@@ -54,7 +54,8 @@ registry.category("fields").add("zdc_structure_line_many2one", {
  * Banner listing the component lines without structure, displayed
  * above the tabs of the BoM. The list is computed by the server from the
  * current (unsaved) values of the form, so it is always in sync with the
- * lines. Clicking an entry scrolls to the line and flashes it.
+ * lines. Clicking an entry scrolls to the line and flashes it (after opening
+ * its page when the list has several pages).
  *
  * With more than COLLAPSE_THRESHOLD entries, only the first one is shown by
  * default: the others are folded in an animated accordion ("N more").
@@ -128,7 +129,7 @@ export class StructureIssuesField extends Component {
     }
 
     onClickIssue(issue) {
-        flashBomLines(this.rootRef.el, [issue.line]);
+        return flashBomLines(this.rootRef.el, this.props.record, [issue.key]);
     }
 
     /**
@@ -137,10 +138,12 @@ export class StructureIssuesField extends Component {
     async applySuggestions(issues) {
         // the banner disappears when the last line is filled in: keep the form
         const formEl = this.rootRef.el?.closest(".o_form_sheet");
-        const lineNumbers = await applyStructureSuggestions(this.props.record, issues);
-        if (formEl && lineNumbers.length) {
-            flashBomLines(formEl, lineNumbers, "success");
-        }
+        const keys = await applyStructureSuggestions(this.props.record, issues);
+        // the lines of the other pages are updated without leaving the current one
+        return flashBomLines(formEl, this.props.record, keys, {
+            variant: "success",
+            showPage: false,
+        });
     }
 }
 

@@ -65,8 +65,11 @@ At each start, the server action "Guided Tour: Prepare the Demo Chair"
 state:
 
 * the BoM has four components; the frame has its element, the plastic base,
-  the fabric and the gas lift have none, and each of them has a suggestion
-  (from the chairs «Комфорт» and «Оператор» of the demo data);
+  the fabric and the gas lift have none, and each of them has a suggestion;
+* an archived BoM of the same product ("Tour reference") is created again
+  with the usual element of these components and of the screw added during
+  the tour: the suggestions of the tour do not depend on the other bills of
+  materials, which the users may change or delete;
 * the orders of the previous tours are cancelled and deleted (done orders are
   kept), and a new draft order is created.
 
@@ -75,15 +78,15 @@ tour. They are called by "Open an Action" steps, because the ids of these
 records differ from one database to another.
 
 The tour and the demo chair are demo data: they need the demo data of
-`zdc_mrp_bom_struct` (the structure catalog and the two chairs used for the
-suggestions). Like all demo data, they are created at the installation and are
+`zdc_mrp_bom_struct` (the structure catalog and the components of the
+chairs). Like all demo data, they are created at the installation and are
 not updated afterwards.
 
 ## Tests
 
 | File | Tests | Covers |
 |---|---|---|
-| `tests/test_structure_tour.py` | 5 | reset of the demo chair after a complete tour, every feature present on the demo chair, actions of the tour, suggestion to the managers only, steps (the text to type offers the screw only, its steps are done with this screw saved and no line left without structure, the end shows the order confirmed only) |
+| `tests/test_structure_tour.py` | 6 | reset of the demo chair after a complete tour, every feature present on the demo chair, suggestions independent of the other BoMs, actions of the tour, suggestion to the managers only, steps (the text to type offers the screw only, its steps are done with this screw saved and no line left without structure, the end shows the order confirmed only) |
 | `tests/test_structure_tour.py` | 1 | the whole tour in autoplay in a headless Chrome, then the state of the user and of the order (skipped without Chrome and `websocket-client`) |
 
 ```bash

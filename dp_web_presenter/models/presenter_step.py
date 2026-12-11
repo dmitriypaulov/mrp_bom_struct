@@ -91,6 +91,8 @@ class PresenterStep(models.Model):
 
     def _get_player_values(self):
         self.ensure_one()
+        # only the steps waiting for the user can be done before they are shown
+        interactive = self.step_type in ('click', 'fill')
         return {
             'id': self.id,
             'type': self.step_type,
@@ -98,8 +100,8 @@ class PresenterStep(models.Model):
             'content': self.content or '',
             'selector': self.selector or False,
             'text': self.text_filter or False,
-            'done': self.done_selector or False,
-            'done_text': self.done_text or False,
+            'done': interactive and self.done_selector or False,
+            'done_text': interactive and self.done_text or False,
             'position': self.position,
             'value': self.value or '',
             'action_id': self.action_id.id or False,

@@ -1,3 +1,4 @@
+from odoo import Command
 from odoo.exceptions import ValidationError
 from odoo.tests import Form, tagged
 
@@ -148,21 +149,114 @@ class TestBomStructure(BomStructureCommon):
         with bom_form.bom_line_ids.edit(0) as line:
             self.assertFalse(line.structure_id)
 
-    def test_form_structure_restricted_to_selected_products(self):
-        """With the feature enabled, only flagged products use the structure."""
+    def _restrict_structure_to_selected_products(self):
         group = self.env.ref('zdc_mrp_bom_struct.group_bom_structure_by_product')
         self.env.ref('base.group_user')._apply_group(group)
+
+    def test_form_structure_restricted_to_selected_products(self):
+        """With the feature enabled, only flagged products use the structure."""
+        self._restrict_structure_to_selected_products()
         bom_form = self._bom_form()
         self.assertFalse(bom_form.structure_available)
         self.finished.use_bom_structure = True
         bom_form = self._bom_form(self.chair, [self.metal])
         self.assertTrue(bom_form.structure_available)
-        # switching to a product without the option drops the structure
+        # Switching to a product without the option drops the structure. The
+        # product field has no confirmation dialog: the notification is shown
+        # even in dialog mode.
+        self.env['ir.config_parameter'].sudo().set_param(CONFIRM_RESET_PARAM, True)
         other = self.env['product.product'].create({'name': 'Stool', 'type': 'consu'})
-        with self.assertLogs(ONCHANGE_LOGGER, level='WARNING'):
+        with self.assertLogs(ONCHANGE_LOGGER, level='WARNING') as logs:
             bom_form.product_tmpl_id = other.product_tmpl_id
+        self.assertIn('Discard', logs.output[0])
         self.assertFalse(bom_form.structure_available)
         self.assertFalse(bom_form.use_structure)
+        with bom_form.bom_line_ids.edit(0) as line:
+            self.assertFalse(line.structure_id)
+
+    def test_form_restricted_structure_can_be_turned_off(self):
+        """A BoM using the structure while its product is not allowed anymore:
+        the values cleared in the form are saved, although the fields become
+        read-only."""
+        self.finished.use_bom_structure = True
+        bom = self._create_bom(self.chair, structures=[self.metal])
+        self._restrict_structure_to_selected_products()
+        self.finished.use_bom_structure = False
+        bom_form = Form(bom)
+        self.assertFalse(bom_form.structure_available)
+        with self.assertLogs(ONCHANGE_LOGGER, level='WARNING'):
+            bom_form.use_structure = False
+        bom_form.save()
+        self.assertFalse(bom.use_structure)
+        self.assertFalse(bom.structure_product_id)
+        self.assertFalse(bom.bom_line_ids.structure_id)
+
+        # same when the product of a BoM is replaced by a product without the option
+        self.finished.use_bom_structure = True
+        bom.write({
+            'structure_product_id': self.chair.id,
+            'bom_line_ids': [Command.update(bom.bom_line_ids.id, {'structure_id': self.metal.id})],
+        })
+        other = self.env['product.product'].create({'name': 'Stool', 'type': 'consu'})
+        bom_form = Form(bom)
+        with self.assertLogs(ONCHANGE_LOGGER, level='WARNING'):
+            bom_form.product_tmpl_id = other.product_tmpl_id
+        bom_form.save()
+        self.assertEqual(bom.product_tmpl_id, other.product_tmpl_id)
+        self.assertFalse(bom.use_structure)
+        self.assertFalse(bom.structure_product_id)
+        self.assertFalse(bom.bom_line_ids.structure_id)
+
+    def test_restriction_to_selected_products_is_checked_on_save(self):
+        """The restriction does not depend on the form: imports and RPC calls are checked."""
+        self._restrict_structure_to_selected_products()
+        with self.assertRaisesRegex(ValidationError, 'restricted to selected products'):
+            self._create_bom(self.chair, structures=[self.metal])
+        self.finished.use_bom_structure = True
+        bom = self._create_bom(self.chair, structures=[self.metal])
+        other = self.env['product.product'].create({'name': 'Stool', 'type': 'consu'})
+        with self.assertRaisesRegex(ValidationError, 'Stool'):
+            bom.product_tmpl_id = other.product_tmpl_id
+        # once the option is removed from the product, the structure can still be disabled
+        self.finished.use_bom_structure = False
+        bom.write({
+            'use_structure': False,
+            'structure_product_id': False,
+            'bom_line_ids': [Command.update(line.id, {'structure_id': False}) for line in bom.bom_line_ids],
+        })
+        self.assertFalse(bom.use_structure)
+        # ... but not enabled again
+        with self.assertRaisesRegex(ValidationError, 'restricted to selected products'):
+            bom.structure_product_id = self.chair
+
+    def test_restriction_keeps_the_boms_already_using_the_structure(self):
+        """A BoM using the structure before the restriction keeps it: it can be
+        edited and re-imported; its copies are new BoMs, without the structure."""
+        bom = self._create_bom(self.chair, structures=[self.metal, self.plastic], code='OLD')
+        self._restrict_structure_to_selected_products()
+        self.assertFalse(bom.structure_available)
+
+        # re-import of an export of the BoM (its product included)
+        result = self.env['mrp.bom'].load(
+            ['.id', 'product_tmpl_id/.id', 'code'],
+            [[str(bom.id), str(bom.product_tmpl_id.id), 'IMPORTED']])
+        self.assertFalse(result['messages'])
+        self.assertEqual(bom.code, 'IMPORTED')
+        bom.write({'product_qty': 2, 'type': 'normal'})
+        self.assertTrue(bom.use_structure)
+        self.assertEqual(bom.bom_line_ids.structure_id, self.metal | self.plastic)
+
+        copy = bom.copy()
+        self.assertFalse(copy.use_structure)
+        self.assertFalse(copy.structure_product_id)
+        self.assertEqual(len(copy.bom_line_ids), 2)
+        self.assertFalse(copy.bom_line_ids.structure_id)
+        # a copy for a product using the structure keeps it
+        allowed = self.env['product.product'].create({
+            'name': 'Stool', 'type': 'consu', 'use_bom_structure': True})
+        copy = bom.copy({'product_tmpl_id': allowed.product_tmpl_id.id})
+        self.assertEqual(copy.structure_product_id, self.chair)
+        self.assertEqual(copy.bom_line_ids.structure_id, self.metal | self.plastic)
 
     # ------------------------------------------------------------------
     # Incomplete lines
@@ -250,3 +344,26 @@ class TestBomStructure(BomStructureCommon):
         bom.invalidate_recordset(['bom_line_ids'])
         self.assertEqual(bom.structure_issues[0]['line'], 1)
         self.assertEqual(bom.bom_line_ids[0].product_id, self.components[1])
+
+    def test_lines_are_identified_by_a_key(self):
+        """Each entry carries the key of its line: the web client finds the line
+        with it, whatever the page or the sorting of the list."""
+        bom = self._create_bom(self.chair, structures=[self.metal, False])
+        saved_line = bom.bom_line_ids.filtered(lambda line: not line.structure_id)
+        self.assertEqual(bom.structure_issues[0]['key'], saved_line.id)
+        self.assertEqual(bom.structure_breakdown['missing']['keys'], [saved_line.id])
+
+        # in the form: the unsaved lines are identified by their virtual id
+        bom_form = Form(bom)
+        with bom_form.bom_line_ids.new() as line:
+            line.product_id = self.components[2]
+        first, second = bom_form.structure_issues
+        self.assertEqual((first['line'], first['key']), (2, saved_line.id))
+        self.assertEqual(second['line'], 3)
+        self.assertTrue(second['key'].startswith('virtual_'), second['key'])
+        # a line moved up in the form (unsaved sequence) is numbered accordingly
+        with bom_form.bom_line_ids.edit(2) as line:
+            line.sequence = -1
+        self.assertEqual(
+            [(issue['line'], issue['key'] == saved_line.id) for issue in bom_form.structure_issues],
+            [(1, False), (3, True)])

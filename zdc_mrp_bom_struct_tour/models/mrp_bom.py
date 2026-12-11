@@ -10,6 +10,16 @@ SANDBOX_LINES = [
     ('zdc_mrp_bom_struct.product_chair_fabric', 1.5, False),
     ('zdc_mrp_bom_struct.product_chair_gas_lift', 1.0, False),
 ]
+# Archived BoM with the usual structure of the components completed during the
+# tour (the screw included): the tour always has its suggestions, whatever
+# happens to the other bills of materials of the database.
+REFERENCE_BOM = 'zdc_mrp_bom_struct_tour.bom_tour_reference'
+REFERENCE_LINES = [
+    ('zdc_mrp_bom_struct.product_chair_base', 'zdc_mrp_bom_struct.structure_element_plastic'),
+    ('zdc_mrp_bom_struct.product_chair_fabric', 'zdc_mrp_bom_struct.structure_element_upholstery'),
+    ('zdc_mrp_bom_struct.product_chair_gas_lift', 'zdc_mrp_bom_struct.structure_element_metal'),
+    ('zdc_mrp_bom_struct.product_chair_screw', 'zdc_mrp_bom_struct.structure_element_consumables'),
+]
 
 
 class MrpBom(models.Model):
@@ -56,6 +66,7 @@ class MrpBom(models.Model):
             'structure_product_id': group.id,
             'bom_line_ids': [Command.clear(), *lines],
         })
+        self._structure_tour_reset_reference(bom)
 
         productions = self.env['mrp.production'].search([
             ('bom_id', '=', bom.id),
@@ -72,6 +83,34 @@ class MrpBom(models.Model):
             'bom_id': bom.id,
             'origin': TOUR_ORIGIN,
         })
+
+    @api.model
+    def _structure_tour_reset_reference(self, bom):
+        """Create or restore the archived BoM the suggestions of the tour come from."""
+        reference = self.env.ref(REFERENCE_BOM, raise_if_not_found=False)
+        if not reference:
+            reference = self.create({
+                'product_tmpl_id': bom.product_tmpl_id.id,
+                'code': _("Tour reference"),
+                'active': False,
+            })
+            self.env['ir.model.data']._update_xmlids([
+                {'xml_id': REFERENCE_BOM, 'record': reference, 'noupdate': True}])
+        reference.write({
+            'active': False,
+            'type': 'normal',
+            'use_structure': True,
+            'structure_product_id': bom.structure_product_id.id,
+            'bom_line_ids': [Command.clear(), *(
+                Command.create({
+                    'product_id': self.env.ref(product).id,
+                    'product_qty': 1.0,
+                    'structure_id': self.env.ref(element).id,
+                })
+                for product, element in REFERENCE_LINES
+            )],
+        })
+        return reference
 
     # ------------------------------------------------------------------
     # Actions of the tour (server actions)

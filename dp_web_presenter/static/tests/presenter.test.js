@@ -80,7 +80,7 @@ class Page extends Component {
     static props = ["*"];
 }
 
-async function mountPlayer(steps, { autoplay = false } = {}) {
+async function mountPlayer(steps, { autoplay = false, doAction } = {}) {
     // as in the web client, the main components (the cursor of the player) come first
     await mountWithCleanup(MainComponentsContainer);
     await mountWithCleanup(Page, {
@@ -88,7 +88,7 @@ async function mountPlayer(steps, { autoplay = false } = {}) {
             tour: makeTour(steps),
             autoplay,
             onNew: () => expect.step("new"),
-            doAction: async (actionId) => expect.step(`action ${actionId}`),
+            doAction: doAction || (async (actionId) => expect.step(`action ${actionId}`)),
             onFinish: () => expect.step("finish"),
             onStop: () => expect.step("stop"),
         },
@@ -408,6 +408,32 @@ test("escape stops the tour", async () => {
     expect.verifySteps(["stop"]);
 });
 
+test("escape in a field of the page is left to the page", async () => {
+    await mountPlayer([{ title: "Welcome" }, { title: "Next" }]);
+    queryOne(".o_test_input").focus();
+    // e.g. closes the dropdown of a many2one, the tour goes on
+    await press("Escape");
+    expect.verifySteps([]);
+    expect(".o_dp_presenter_title").toHaveText("Welcome");
+
+    queryOne(".o_test_input").blur();
+    await press("Escape");
+    expect.verifySteps(["stop"]);
+});
+
+test("an action step that fails shows the step as missing", async () => {
+    expect.errors(1);
+    await mountPlayer([{ title: "Welcome" }, { type: "action", title: "Open", action_id: 7 }], {
+        doAction: async () => {
+            throw new Error("No access to the action");
+        },
+    });
+    await click(".o_dp_presenter_primary");
+    await animationFrame();
+    expect(".o_dp_presenter_title").toHaveText("This step cannot be shown");
+    expect.verifyErrors(["No access to the action"]);
+});
+
 // ---------------------------------------------------------------------------
 // Element picker
 // ---------------------------------------------------------------------------
@@ -560,6 +586,27 @@ test("a tour is not suggested elsewhere, nor again once the user left without an
     await runFor(PROMPT_DELAY * 2);
     expect(".o_list_view").toHaveCount(1);
     expect(".o_dp_presenter_prompt").toHaveCount(0);
+});
+
+test("a tour started twice in a row is played once", async () => {
+    onRpc("dp.presenter.tour", "get_tour_data", () => {
+        expect.step("get_tour_data");
+        return {
+            id: 5,
+            name: "Partner tour",
+            finish_message: false,
+            start_action_id: false,
+            trigger_action_id: false,
+            steps: [makeStep({ id: 1, title: "Partners" })],
+        };
+    });
+    await mountWebClient();
+    const presenter = getService("dp_presenter");
+    // e.g. a double click in the list of the tours
+    await Promise.all([presenter.startTour(5), presenter.startTour(5)]);
+    await animationFrame();
+    expect.verifySteps(["get_tour_data"]);
+    expect(".o_dp_presenter_card").toHaveCount(1);
 });
 
 test("suggestions are not shown when there is none for the user", async () => {

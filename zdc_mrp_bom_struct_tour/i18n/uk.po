@@ -351,6 +351,12 @@ msgid ""
 msgstr "Цей тур показує, як знайти й заповнити неповну структуру кількома клацаннями: ви робите їх самі, на власному демонстраційному стільці туру. Натисніть <b>Автовідтворення</b>, якщо хочете просто дивитися."
 
 #. module: zdc_mrp_bom_struct_tour
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct_tour/models/mrp_bom.py:0
+msgid "Tour reference"
+msgstr "Еталон для туру"
+
+#. module: zdc_mrp_bom_struct_tour
 #: model:dp.presenter.step,name:zdc_mrp_bom_struct_tour.tour_bom_structure_step_unfold
 msgid "Unfold the list"
 msgstr "Розгорніть список"

@@ -67,6 +67,24 @@ class TestStructureTour(StructureTourCommon, TransactionCase):
         with self.assertRaises(UserError):
             production.action_confirm()
 
+    def test_suggestions_do_not_depend_on_the_other_boms(self):
+        """The suggestions of the tour come from an archived reference BoM, kept
+        by the reset: the tour works whatever happens to the other BoMs."""
+        reference = self.env.ref('zdc_mrp_bom_struct_tour.bom_tour_reference')
+        self.assertFalse(reference.active)
+        components = self.bom.bom_line_ids.product_id | self.screw
+        self.env['mrp.bom.line'].search([
+            ('bom_id', 'not in', (self.bom | reference).ids),
+            ('product_id', 'in', components.ids),
+        ]).structure_id = False
+        reference.unlink()
+
+        self.Bom._structure_tour_reset()
+        issues = self.bom.structure_issues
+        self.assertEqual(len(issues), 3)
+        self.assertTrue(all(issue['suggestion'] for issue in issues))
+        self.assertIn(self.screw.id, self.bom._get_structure_suggestions(self.screw))
+
     def test_actions_open_the_demo_records(self):
         bom_list = self.env.ref('mrp.mrp_bom_form_action')
         self.assertEqual(self.Bom.action_structure_tour_start()['id'], bom_list.id)
@@ -120,8 +138,10 @@ class TestStructureTour(StructureTourCommon, TransactionCase):
         self.assertEqual([product_id for product_id, _name in found], [self.screw.id])
         self.assertIn(select['text'], self.screw.display_name)
         # both steps are done with this very screw saved in the line (the tooltip
-        # of its cell, not a text being typed), and no line left without structure
-        saved_screw = f'td[name="product_id"][data-tooltip="{self.screw.display_name}"]'
+        # of its cell, not a text being typed), and no line left without structure;
+        # the tooltip is the display name: it ends with the name of the product
+        self.assertTrue(self.screw.display_name.endswith(self.screw.name))
+        saved_screw = f'td[name="product_id"][data-tooltip$="{self.screw.name}"]'
         for step in (fill, select):
             self.assertIn(saved_screw, step['done'], step['title'])
             self.assertIn(':not(:has(.o_zdc_structure_missing))', step['done'], step['title'])

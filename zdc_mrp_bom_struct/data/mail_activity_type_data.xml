@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- scheduled on the orders left in draft by an automatic confirmation -->
+        <record id="mail_activity_type_structure_incomplete" model="mail.activity.type">
+            <field name="name">Incomplete BoM Structure</field>
+            <field name="summary">Complete the BoM structure and confirm the order</field>
+            <field name="icon">fa-sitemap</field>
+            <field name="decoration_type">warning</field>
+            <field name="res_model">mrp.production</field>
+            <field name="delay_count">0</field>
+        </record>
+    </data>
+</odoo>

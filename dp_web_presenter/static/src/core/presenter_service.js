@@ -137,13 +137,22 @@ export const presenterService = {
             if (player) {
                 return;
             }
-            closePrompt({ answered: true });
-            const tour = await orm.call("dp.presenter.tour", "get_tour_data", [[tourId]]);
+            // taken at once: a second click during the loading starts nothing
+            player = {};
+            let tour;
+            try {
+                closePrompt({ answered: true });
+                tour = await orm.call("dp.presenter.tour", "get_tour_data", [[tourId]]);
+            } catch (error) {
+                player = null;
+                throw error;
+            }
             if (!tour.steps.length) {
+                player = null;
                 return;
             }
             forget(tourId);
-            player = { tour };
+            player.tour = tour;
             const startAction = tour.start_action_id || (entry !== "prompt" && tour.trigger_action_id);
             try {
                 if (startAction) {

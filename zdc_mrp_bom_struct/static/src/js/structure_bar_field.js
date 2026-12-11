@@ -26,7 +26,7 @@ export class StructureBarField extends Component {
         return {
             total: value?.total || 0,
             segments: value?.segments || [],
-            missing: value?.missing || { count: 0, lines: [] },
+            missing: value?.missing || { count: 0, lines: [], keys: [] },
         };
     }
 
@@ -36,6 +36,7 @@ export class StructureBarField extends Component {
             key: `element_${segment.id}`,
             count: segment.count,
             lines: segment.lines,
+            keys: segment.keys || [],
             className: `o_zdc_structure_color_${segment.color || 0}`,
             flash: `color_${segment.color || 0}`,
             tooltip: this.getTooltip(segment.name, segment.lines),
@@ -45,6 +46,7 @@ export class StructureBarField extends Component {
                 key: "missing",
                 count: missing.count,
                 lines: missing.lines,
+                keys: missing.keys || [],
                 className: "o_zdc_structure_segment_missing",
                 flash: "danger",
                 tooltip: this.getTooltip(_t("Not set"), missing.lines),
@@ -86,7 +88,9 @@ export class StructureBarField extends Component {
     }
 
     onClickSegment(segment) {
-        flashBomLines(this.rootRef.el, segment.lines, segment.flash);
+        return flashBomLines(this.rootRef.el, this.props.record, segment.keys, {
+            variant: segment.flash,
+        });
     }
 }
 

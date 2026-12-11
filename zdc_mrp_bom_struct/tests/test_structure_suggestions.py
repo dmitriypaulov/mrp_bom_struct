@@ -108,7 +108,10 @@ class TestStructureSuggestions(BomStructureCommon):
         self.assertEqual(
             [(segment['id'], segment['count'], segment['lines']) for segment in breakdown['segments']],
             [(self.metal.id, 1, [3]), (self.upholstery.id, 2, [1, 4])])
-        self.assertEqual(breakdown['missing'], {'count': 1, 'lines': [2]})
+        self.assertEqual(breakdown['missing'], {
+            'count': 1, 'lines': [2], 'keys': [bom.bom_line_ids[1].id],
+        })
+        self.assertEqual(breakdown['segments'][1]['keys'], (bom.bom_line_ids[0] | bom.bom_line_ids[3]).ids)
 
         bom.bom_line_ids.structure_id = False
         bom.write({'use_structure': False, 'structure_product_id': False})

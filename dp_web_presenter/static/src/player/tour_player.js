@@ -402,7 +402,16 @@ export class TourPlayer extends Component {
         if (step.type === "action") {
             this.state.phase = "acting";
             this.dropSpotlightLater(token);
-            await this.props.doAction(step.action_id);
+            try {
+                await this.props.doAction(step.action_id);
+            } catch (error) {
+                // e.g. no access to the action: the tour cannot go on from here
+                if (token === this.token) {
+                    this.state.phase = "missing";
+                    this.setTarget(null);
+                }
+                throw error;
+            }
             await delay(400);
             if (token === this.token) {
                 this.goTo(index + 1);
@@ -719,13 +728,17 @@ export class TourPlayer extends Component {
         if (document.querySelector(".modal") && !inCard) {
             return; // dialogs handle their own keys
         }
+        const inInput = ev.target.closest?.("input, textarea, [contenteditable='true']");
         if (ev.key === "Escape") {
+            if (inInput && !inCard) {
+                return; // the page uses it: closes a dropdown, discards the edited line...
+            }
             ev.preventDefault();
             ev.stopPropagation();
             this.stop();
             return;
         }
-        if (ev.target.closest?.("input, textarea, [contenteditable='true']") || this.state.phase !== "showing") {
+        if (inInput || this.state.phase !== "showing") {
             return;
         }
         if ((ev.key === "ArrowRight" || ev.key === "Enter") && this.step.type === "info") {

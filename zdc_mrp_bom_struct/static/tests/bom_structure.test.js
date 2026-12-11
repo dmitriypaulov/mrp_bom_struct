@@ -16,6 +16,8 @@ const UPHOLSTERY = { id: 2, name: "Upholstery", color: 9 };
 function makeIssue(line, productId, component, suggestion = false) {
     return {
         line,
+        // the lines of the BoM are saved: their key is their id (here, their number)
+        key: line,
         product_id: productId,
         component,
         message: `Line No. ${line}, component [${component}] has no value in the "Structure" column.`,
@@ -88,8 +90,8 @@ class MrpBom extends models.Model {
             structure_issues: ISSUES,
             structure_breakdown: {
                 total: 4,
-                segments: [{ ...METAL, count: 1, lines: [1] }],
-                missing: { count: 3, lines: [2, 3, 4] },
+                segments: [{ ...METAL, count: 1, lines: [1], keys: [1] }],
+                missing: { count: 3, lines: [2, 3, 4], keys: [2, 3, 4] },
             },
             bom_line_ids: [1, 2, 3, 4],
         },
@@ -99,7 +101,7 @@ class MrpBom extends models.Model {
 // the services of the dependencies (mail) need their models as well
 defineModels({ ...mailModels, MrpStructureElement, ProductProduct, MrpBomLine, MrpBom });
 
-const ARCH = /* xml */ `
+const makeArch = (listAttrs = "") => /* xml */ `
     <form>
         <sheet>
             <field name="structure_confirm_reset" invisible="1"/>
@@ -108,7 +110,7 @@ const ARCH = /* xml */ `
             <field name="structure_breakdown" widget="zdc_structure_bar"/>
             <field name="structure_issues" widget="zdc_structure_issues"/>
             <field name="bom_line_ids">
-                <list editable="bottom">
+                <list editable="bottom" ${listAttrs}>
                     <field name="product_id"/>
                     <field name="structure_color" column_invisible="1"/>
                     <field name="structure_id" widget="zdc_structure_line_many2one"
@@ -118,8 +120,15 @@ const ARCH = /* xml */ `
         </sheet>
     </form>`;
 
-function mountBom() {
-    return mountView({ type: "form", resModel: "mrp.bom", resId: 1, arch: ARCH });
+function mountBom({ listAttrs } = {}) {
+    return mountView({ type: "form", resModel: "mrp.bom", resId: 1, arch: makeArch(listAttrs) });
+}
+
+/** Let the list load another page and render it. */
+async function waitForPage() {
+    for (let frame = 0; frame < 5; frame++) {
+        await animationFrame();
+    }
 }
 
 function setBomValues(values) {
@@ -187,6 +196,7 @@ describe("banner", () => {
     test("clicking an entry flashes its line", async () => {
         await mountBom();
         await click(".o_zdc_structure_issue:first");
+        await animationFrame();
         expect(row(1)).toHaveClass(["o_zdc_structure_flash", "o_zdc_structure_flash_danger"]);
         expect(row(2)).not.toHaveClass("o_zdc_structure_flash");
     });
@@ -228,6 +238,71 @@ describe("banner", () => {
         expect(`${row(2)} .o_zdc_structure_missing`).toHaveCount(1);
     });
 
+    test("an entry of a line on another page opens that page", async () => {
+        await mountBom({ listAttrs: 'limit="2"' });
+        expect(".o_data_row").toHaveCount(2);
+        await click(".o_zdc_structure_toggle");
+        await animationFrame();
+        // line No. 4 (Screw), on the second page
+        await click(".o_zdc_structure_issue:eq(2)");
+        await waitForPage();
+        expect(".o_field_widget[name=bom_line_ids] .o_pager_value").toHaveText("3-4");
+        expect(`${row(1)} .o_data_cell:first`).toHaveText("Screw");
+        expect(row(1)).toHaveClass("o_zdc_structure_flash_danger");
+        expect(row(0)).not.toHaveClass("o_zdc_structure_flash");
+    });
+
+    test("an entry of a line on another page leaves the edited row first", async () => {
+        await mountBom({ listAttrs: 'limit="2"' });
+        await click(".o_zdc_structure_toggle");
+        await animationFrame();
+        // a new empty row on the full first page
+        await click(".o_field_x2many_list_row_add a");
+        await animationFrame();
+        expect(".o_data_row").toHaveCount(3);
+        expect(".o_selected_row").toHaveCount(1);
+        await click(".o_zdc_structure_issue:eq(2)");
+        await waitForPage();
+        // the empty row is abandoned and the page has its usual size
+        expect(".o_field_widget[name=bom_line_ids] .o_pager_value").toHaveText("3-4");
+        expect(".o_field_widget[name=bom_line_ids] .o_pager_limit").toHaveText("4");
+        expect(".o_selected_row").toHaveCount(0);
+        expect(`${row(1)} .o_data_cell:first`).toHaveText("Screw");
+        expect(row(1)).toHaveClass("o_zdc_structure_flash_danger");
+        await click(".o_field_widget[name=bom_line_ids] .o_pager_previous");
+        await waitForPage();
+        expect(".o_data_row").toHaveCount(2);
+        expect(".o_selected_row").toHaveCount(0);
+    });
+
+    test("finds its line whatever the sorting of the list", async () => {
+        await mountBom();
+        // the list sorted by component: Fabric, Frame, Gas lift, Screw
+        await click(".o_list_table th[data-name=product_id]");
+        await animationFrame();
+        expect(`${row(0)} .o_data_cell:first`).toHaveText("Fabric");
+        await click(".o_zdc_structure_issue:first");
+        await waitForPage();
+        expect(row(0)).toHaveClass("o_zdc_structure_flash_danger");
+        expect(row(1)).not.toHaveClass("o_zdc_structure_flash");
+    });
+
+    test("fills in the lines of the other pages too", async () => {
+        await mountBom({ listAttrs: 'limit="2"' });
+        await click(".o_zdc_structure_autofill");
+        await animationFrame();
+        // line No. 2, displayed
+        expect(`${row(1)} .o_tag`).toHaveText("Upholstery");
+        expect(row(1)).toHaveClass("o_zdc_structure_flash_success");
+        // line No. 3, on the second page, is updated without leaving the first one
+        expect(".o_field_widget[name=bom_line_ids] .o_pager_value").toHaveText("1-2");
+        await click(".o_field_widget[name=bom_line_ids] .o_pager_next");
+        await waitForPage();
+        expect(`${row(0)} .o_tag`).toHaveText("Metal parts");
+        expect(`${row(0)} .o_tag`).toHaveClass("o_tag_color_4");
+        expect(`${row(1)} .o_zdc_structure_missing`).toHaveCount(1);
+    });
+
     test("does not apply a suggestion to a line that changed", async () => {
         // the issue was computed for another component of the line
         setBomValues({ structure_issues: [makeIssue(2, 3, "Gas lift", METAL)] });
@@ -257,13 +332,24 @@ describe("completion bar", () => {
         expect(".o_zdc_structure_bar").not.toHaveClass("o_zdc_structure_bar_complete");
     });
 
+    test("flashes the lines of a segment, on their page", async () => {
+        await mountBom({ listAttrs: 'limit="2"' });
+        await click(".o_zdc_structure_segment_missing");
+        await waitForPage();
+        // the first missing line (No. 2) is on the first page
+        expect(row(1)).toHaveClass("o_zdc_structure_flash_danger");
+        expect(".o_field_widget[name=bom_line_ids] .o_pager_value").toHaveText("1-2");
+    });
+
     test("flashes the lines of a segment", async () => {
         await mountBom();
         await click(".o_zdc_structure_segment_missing");
+        await animationFrame();
         for (const index of [1, 2, 3]) {
             expect(row(index)).toHaveClass("o_zdc_structure_flash_danger");
         }
         await click(".o_zdc_structure_bar_segment:first");
+        await animationFrame();
         expect(row(0)).toHaveClass("o_zdc_structure_flash_color_4");
     });
 
@@ -271,8 +357,8 @@ describe("completion bar", () => {
         setBomValues({
             structure_breakdown: {
                 total: 3,
-                segments: [{ ...METAL, count: 2, lines: [1, 2] }],
-                missing: { count: 1, lines: [3] },
+                segments: [{ ...METAL, count: 2, lines: [1, 2], keys: [1, 2] }],
+                missing: { count: 1, lines: [3], keys: [3] },
             },
         });
         await mountBom();
@@ -284,10 +370,10 @@ describe("completion bar", () => {
             structure_breakdown: {
                 total: 2,
                 segments: [
-                    { ...METAL, count: 1, lines: [1] },
-                    { ...UPHOLSTERY, count: 1, lines: [2] },
+                    { ...METAL, count: 1, lines: [1], keys: [1] },
+                    { ...UPHOLSTERY, count: 1, lines: [2], keys: [2] },
                 ],
-                missing: { count: 0, lines: [] },
+                missing: { count: 0, lines: [], keys: [] },
             },
         });
         await mountBom();

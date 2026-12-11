@@ -236,6 +236,11 @@ msgid "Company"
 msgstr "Компанія"
 
 #. module: zdc_mrp_bom_struct
+#: model:mail.activity.type,summary:zdc_mrp_bom_struct.mail_activity_type_structure_incomplete
+msgid "Complete the BoM structure and confirm the order"
+msgstr "Заповніть структуру специфікації та підтвердьте замовлення"
+
+#. module: zdc_mrp_bom_struct
 #: model:ir.model,name:zdc_mrp_bom_struct.model_res_config_settings
 msgid "Config Settings"
 msgstr "Налаштування конфігурації"
@@ -300,6 +305,8 @@ msgstr "Опис"
 #: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_report_mrp_report_bom_structure__display_name
 #: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_move__display_name
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_rule__display_name
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_warehouse_orderpoint__display_name
 msgid "Display Name"
 msgstr "Назва для відображення"
 
@@ -354,8 +361,15 @@ msgstr "Групи компонентів, з яких складається п
 #: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_report_mrp_report_bom_structure__id
 #: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_res_config_settings__id
 #: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_move__id
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_rule__id
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_warehouse_orderpoint__id
 msgid "ID"
 msgstr "ID"
+
+#. module: zdc_mrp_bom_struct
+#: model:mail.activity.type,name:zdc_mrp_bom_struct.mail_activity_type_structure_incomplete
+msgid "Incomplete BoM Structure"
+msgstr "Неповна структура специфікації"
 
 #. module: zdc_mrp_bom_struct
 #: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.view_mrp_bom_filter_inherit_structure
@@ -411,6 +425,11 @@ msgstr "Керівники редагують довідник структур�
 #: model:ir.model,name:zdc_mrp_bom_struct.model_mrp_production
 msgid "Manufacturing Order"
 msgstr "Замовлення на виробництво"
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model,name:zdc_mrp_bom_struct.model_stock_warehouse_orderpoint
+msgid "Minimum Inventory Rule"
+msgstr "Правило мінімальних залишків"
 
 #. module: zdc_mrp_bom_struct
 #: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_structure_element__name
@@ -569,6 +588,11 @@ msgid "Stock Move"
 msgstr "Складське переміщення"
 
 #. module: zdc_mrp_bom_struct
+#: model:ir.model,name:zdc_mrp_bom_struct.model_stock_rule
+msgid "Stock Rule"
+msgstr "Складське правило"
+
+#. module: zdc_mrp_bom_struct
 #. odoo-javascript
 #: code:addons/zdc_mrp_bom_struct/static/src/xml/bom_overview.xml:0
 #: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom__use_structure
@@ -644,9 +668,10 @@ msgstr "Структура лише для вибраних товарів"
 #. module: zdc_mrp_bom_struct
 #: model:ir.model.fields,help:zdc_mrp_bom_struct.field_stock_move__structure_id
 msgid ""
-"Structure of the BoM line this component comes from, copied when the "
-"manufacturing order is created."
-msgstr "Структура рядка специфікації, з якого походить компонент; копіюється під час створення замовлення на виробництво."
+"Structure of the BoM line this component comes from. It follows the bill of "
+"materials while the manufacturing order is a draft and is kept once the "
+"order is confirmed."
+msgstr "Структура рядка специфікації, з якого походить цей компонент. Поки замовлення на виробництво є чернеткою, вона змінюється разом зі специфікацією, а після підтвердження замовлення зберігається."
 
 #. module: zdc_mrp_bom_struct
 #. odoo-javascript
@@ -742,6 +767,15 @@ msgstr "Структуру можна використовувати лише в
 
 #. module: zdc_mrp_bom_struct
 #. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_bom.py:0
+msgid ""
+"The structure is restricted to selected products: enable \"Use Structure in "
+"BoM\" on the product \"%(product)s\" to use it in the bill of materials "
+"\"%(bom)s\"."
+msgstr "Структуру дозволено лише для вибраних товарів: увімкніть «Використовувати структуру в BOM» у товарі «%(product)s», щоб використовувати її в специфікації «%(bom)s»."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
 #: code:addons/zdc_mrp_bom_struct/models/mrp_structure_element.py:0
 #: code:addons/zdc_mrp_bom_struct/models/mrp_structure_product.py:0
 msgid ""
@@ -756,6 +790,15 @@ msgid ""
 "This change clears the \"Structure\" column in %s line(s) of the bill of "
 "materials."
 msgstr "Ця зміна очистить колонку «Структура» в рядках специфікації (кількість рядків: %s)."
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_production.py:0
+msgid ""
+"This order was not confirmed automatically because the structure of its bill"
+" of materials is incomplete. Fill in the \"Structure\" column of the bill of"
+" materials, then confirm the order."
+msgstr "Це замовлення не підтверджено автоматично, бо структура його специфікації неповна. Заповніть колонку «Структура» в специфікації, а потім підтвердьте замовлення."
 
 #. module: zdc_mrp_bom_struct
 #: model_terms:ir.ui.view,arch_db:zdc_mrp_bom_struct.mrp_structure_element_view_search

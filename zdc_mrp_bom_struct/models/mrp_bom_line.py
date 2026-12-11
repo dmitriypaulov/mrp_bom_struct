@@ -25,6 +25,16 @@ class MrpBomLine(models.Model):
         if element:
             self.structure_id = element
 
+    def write(self, vals):
+        result = super().write(vals)
+        if 'structure_id' in vals:
+            # the components of the draft orders follow the BoM until confirmation
+            self.env['stock.move'].sudo().search([
+                ('bom_line_id', 'in', self.ids),
+                ('raw_material_production_id.state', '=', 'draft'),
+            ])._refresh_structure_of_draft_orders()
+        return result
+
     @api.constrains('structure_id', 'bom_id')
     def _check_structure_id(self):
         """The element of a line must belong to the product group of its BoM.

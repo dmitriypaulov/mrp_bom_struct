@@ -50,13 +50,18 @@
 
     <t t-inherit="mrp.BomOverviewLine" t-inherit-mode="extension">
         <xpath expr="//td[@name='td_mrp_bom']" position="after">
+            <!-- one tag per element: the report merges the lines of the same component -->
             <td t-if="data.show_structure" name="td_zdc_structure">
-                <span t-if="data.structure_name"
-                      t-attf-class="o_tag o_badge badge rounded-pill o_tag_color_{{ data.structure_color or 0 }}"
-                      t-esc="data.structure_name"/>
-                <span t-elif="data.structure_missing" class="badge rounded-pill text-bg-danger">
-                    <i class="fa fa-exclamation-circle me-1" role="img" aria-hidden="true"/>Not set
-                </span>
+                <div t-if="data.structure_parts and data.structure_parts.length" class="d-flex flex-wrap gap-1">
+                    <t t-foreach="data.structure_parts" t-as="part" t-key="part.key">
+                        <span t-if="part.missing" class="badge rounded-pill text-bg-danger">
+                            <i class="fa fa-exclamation-circle me-1" role="img" aria-hidden="true"/>Not set
+                        </span>
+                        <span t-else=""
+                              t-attf-class="o_tag o_badge badge rounded-pill o_tag_color_{{ part.color or 0 }}"
+                              t-esc="part.name"/>
+                    </t>
+                </div>
             </td>
         </xpath>
     </t>

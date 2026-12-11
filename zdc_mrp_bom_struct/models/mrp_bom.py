@@ -1,6 +1,6 @@
 from collections import defaultdict
 
-from odoo import _, api, fields, models
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools import str2bool
 
@@ -49,9 +49,15 @@ class MrpBom(models.Model):
     @api.depends('product_tmpl_id.use_bom_structure')
     @api.depends_context('uid')
     def _compute_structure_available(self):
-        restricted = self.env.user.has_group('zdc_mrp_bom_struct.group_bom_structure_by_product')
         for bom in self:
-            bom.structure_available = not restricted or bom.product_tmpl_id.use_bom_structure
+            bom.structure_available = self._is_structure_available_for(bom.product_tmpl_id)
+
+    @api.model
+    def _is_structure_available_for(self, product_tmpl):
+        """Whether a BoM of the given product can use the structure: always,
+        unless it is restricted to the products with "Use Structure in BoM"."""
+        restricted = self.env.user.has_group('zdc_mrp_bom_struct.group_bom_structure_by_product')
+        return not restricted or product_tmpl.use_bom_structure
 
     def _compute_structure_confirm_reset(self):
         self.structure_confirm_reset = self._is_structure_reset_confirmed_by_dialog()
@@ -61,12 +67,12 @@ class MrpBom(models.Model):
         for bom in self:
             bom.structure_allowed_element_ids = bom.structure_product_id._get_structure_elements()
 
-    @api.depends('use_structure', 'bom_line_ids.product_id', 'bom_line_ids.structure_id',
-                 'bom_line_ids.structure_id.color')
+    @api.depends('use_structure', 'bom_line_ids.sequence', 'bom_line_ids.product_id',
+                 'bom_line_ids.structure_id', 'bom_line_ids.structure_id.color')
     def _compute_structure_stats(self):
         for bom in self:
             numbered = bom._get_numbered_component_lines()
-            missing = [number for number, line in numbered if not line.structure_id]
+            missing = [entry for entry in numbered if not entry[2].structure_id]
             if not bom.use_structure:
                 missing = []
             bom.structure_filled_count = len(bom.bom_line_ids.filtered('structure_id'))
@@ -77,20 +83,21 @@ class MrpBom(models.Model):
             )
             bom.structure_breakdown = bom._get_structure_breakdown(numbered, missing)
 
-    @api.depends('use_structure', 'structure_product_id',
+    @api.depends('use_structure', 'structure_product_id', 'bom_line_ids.sequence',
                  'bom_line_ids.product_id', 'bom_line_ids.structure_id')
     def _compute_structure_issues(self):
         for bom in self:
             if not bom.use_structure:
                 bom.structure_issues = []
                 continue
-            missing = [(number, line) for number, line in bom._get_numbered_component_lines()
-                       if not line.structure_id]
+            missing = [entry for entry in bom._get_numbered_component_lines()
+                       if not entry[2].structure_id]
             suggestions = bom._get_structure_suggestions(
-                self.env['product.product'].union(*(line.product_id for _number, line in missing)))
+                self.env['product.product'].union(*(line.product_id for _number, _key, line in missing)))
             bom.structure_issues = [
                 {
                     'line': number,
+                    'key': key,
                     'product_id': line.product_id.id,
                     'component': line.product_id.display_name,
                     'message': _(
@@ -100,18 +107,32 @@ class MrpBom(models.Model):
                     'suggestion': self._get_structure_element_values(
                         suggestions.get(line.product_id.id)),
                 }
-                for number, line in missing
+                for number, key, line in missing
             ]
 
     def _get_numbered_component_lines(self):
-        """Component lines with their number in the form (the order of the
-        lines, empty lines included), so the client can find the matching row.
+        """Component lines with their number and their key in the form.
 
-        :return: list of ``(number, line)`` for the lines with a component
+        The number is the position of the line in the form: the lines are
+        sorted by sequence, like the list of the form, empty lines included.
+        The key identifies the line on the web client, whatever the page or
+        the sorting of the list: the id of a saved line or, during an
+        onchange, the virtual id the client gave to a new line.
+
+        :return: list of ``(number, key, line)`` for the lines with a component
         """
         self.ensure_one()
-        return [(number, line) for number, line in enumerate(self.bom_line_ids, start=1)
-                if line.product_id]
+        lines = self.bom_line_ids.sorted(lambda line: line.sequence)
+        return [(number, self._get_line_key(line), line)
+                for number, line in enumerate(lines, start=1) if line.product_id]
+
+    @api.model
+    def _get_line_key(self, line):
+        line_id = line.id
+        if isinstance(line_id, int):
+            return line_id
+        # new record of an onchange: id of the saved line or reference given by the client
+        return line_id.origin or line_id.ref or False
 
     def _get_structure_breakdown(self, numbered, missing):
         """Lines of each structure element, in the order of the catalog."""
@@ -119,19 +140,26 @@ class MrpBom(models.Model):
         if not self.use_structure:
             return False
         lines_by_element = defaultdict(list)
-        for number, line in numbered:
+        for number, key, line in numbered:
             if line.structure_id:
-                lines_by_element[line.structure_id].append(number)
+                lines_by_element[line.structure_id].append((number, key))
         elements = self.env['mrp.structure.element'].union(*lines_by_element).sorted()
         return {
             'total': len(numbered),
             'segments': [
                 {**self._get_structure_element_values(element),
-                 'count': len(lines_by_element[element]),
-                 'lines': lines_by_element[element]}
+                 **self._get_breakdown_lines(lines_by_element[element])}
                 for element in elements
             ],
-            'missing': {'count': len(missing), 'lines': missing},
+            'missing': self._get_breakdown_lines([(number, key) for number, key, _line in missing]),
+        }
+
+    @api.model
+    def _get_breakdown_lines(self, entries):
+        return {
+            'count': len(entries),
+            'lines': [number for number, _key in entries],
+            'keys': [key for _number, key in entries],
         }
 
     @api.model
@@ -200,20 +228,26 @@ class MrpBom(models.Model):
         if self.use_structure and not self.structure_available:
             self.use_structure = False
             self.structure_product_id = False
-            return self._clear_line_structures()
+            # the product field does not ask for a confirmation: always notify
+            return self._clear_line_structures(confirmed=False)
 
-    def _clear_line_structures(self):
+    def _clear_line_structures(self, confirmed=None):
         """Clear the structure of every component line (onchange helper).
 
+        :param confirmed: whether the web client already asked for a
+            confirmation; by default, when the confirmation dialog is enabled
+            (the header fields using the widgets of structure_confirm_fields.js)
         :return: the standard onchange warning when at least one value was
-            cleared, so the user knows "Discard" brings the values back.
+            cleared without confirmation, so the user knows "Discard" brings
+            the values back.
         """
         lines = self.bom_line_ids.filtered('structure_id')
         if not lines:
             return None
         lines.structure_id = False
-        if self._is_structure_reset_confirmed_by_dialog():
-            # the web client already asked for a confirmation (see structure_confirm_fields.js)
+        if confirmed is None:
+            confirmed = self._is_structure_reset_confirmed_by_dialog()
+        if confirmed:
             return None
         return {'warning': {
             'title': _("BoM Structure"),
@@ -251,14 +285,52 @@ class MrpBom(models.Model):
         # the product group may have changed: the lines must still match it
         self.bom_line_ids._check_structure_id()
 
+    def _check_structure_restriction(self):
+        """The restriction to selected products applies when a BoM starts using
+        the structure: created with it, enabled, or moved to another product.
+        BoMs already using it when the restriction was enabled, or when the
+        option was removed from their product, keep it (and can still be
+        edited, re-imported or have their structure turned off)."""
+        for bom in self:
+            if bom.use_structure and not bom.structure_available:
+                raise ValidationError(_(
+                    'The structure is restricted to selected products: enable "Use Structure '
+                    'in BoM" on the product "%(product)s" to use it in the bill of materials '
+                    '"%(bom)s".',
+                    product=bom.product_tmpl_id.display_name,
+                    bom=bom.display_name))
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             self._autoset_use_structure(vals)
-        return super().create(vals_list)
+        boms = super().create(vals_list)
+        boms._check_structure_restriction()
+        return boms
 
     def write(self, vals):
-        return super().write(self._autoset_use_structure(dict(vals)))
+        vals = self._autoset_use_structure(dict(vals))
+        starting = self.browse()
+        if vals.get('use_structure'):
+            starting |= self.filtered(lambda bom: not bom.use_structure)
+        if 'product_tmpl_id' in vals:
+            starting |= self.filtered(lambda bom: bom.product_tmpl_id.id != vals['product_tmpl_id'])
+        result = super().write(vals)
+        starting._check_structure_restriction()
+        return result
+
+    def copy_data(self, default=None):
+        """A copy is a new BoM: it does not get a structure its product is not
+        allowed to use (see _check_structure_restriction)."""
+        vals_list = super().copy_data(default=default)
+        for vals in vals_list:
+            product = self.env['product.template'].browse(vals.get('product_tmpl_id'))
+            if vals.get('use_structure') and not self._is_structure_available_for(product):
+                vals.update(use_structure=False, structure_product_id=False)
+                for command in vals.get('bom_line_ids', []):
+                    if command[0] == Command.CREATE:
+                        command[2]['structure_id'] = False
+        return vals_list
 
     @api.model
     def _autoset_use_structure(self, vals):

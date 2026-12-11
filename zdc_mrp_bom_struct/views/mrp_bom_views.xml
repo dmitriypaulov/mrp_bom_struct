@@ -14,15 +14,21 @@
                 <field name="structure_confirm_reset" invisible="1"/>
                 <field name="structure_filled_count" invisible="1"/>
                 <field name="structure_allowed_element_ids" invisible="1"/>
+                <!-- Products restriction: a BoM already using the structure can
+                     still turn it off. force_save: the values cleared by the
+                     onchanges (switch turned off, product changed) are saved
+                     even though the fields are then read-only. -->
                 <field name="use_structure"
                        widget="zdc_structure_toggle"
                        options="{'autosave': False}"
                        invisible="type != 'normal' or (not structure_available and not use_structure)"
-                       readonly="not structure_available"/>
+                       readonly="not structure_available and not use_structure"
+                       force_save="1"/>
                 <field name="structure_product_id"
                        widget="zdc_structure_many2one"
                        invisible="type != 'normal' or (not structure_available and not use_structure)"
                        readonly="not structure_available"
+                       force_save="1"
                        required="use_structure"
                        placeholder="Select the type of product..."
                        options="{'no_quick_create': True}"/>

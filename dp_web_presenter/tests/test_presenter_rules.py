@@ -145,6 +145,18 @@ class TestPresenterRules(PresenterCommon):
         self.assertEqual([(step['type'], step['title'], step['value']) for step in data['steps']],
                          [('info', 'Welcome', ''), ('fill', '', 'Azure')])
 
+    def test_done_condition_only_for_interactive_steps(self):
+        """A "done" condition left on a step that does not wait for the user
+        (e.g. after a change of its type) must not skip it."""
+        self.tour.step_ids.write({'done_selector': '.o_form_view', 'done_text': 'Saved'})
+        self.tour.step_ids = [(0, 0, {
+            'step_type': 'click', 'selector': 'button', 'sequence': 20,
+            'done_selector': '.o_form_saved', 'done_text': 'Saved',
+        })]
+        info, click = self._tour_as_user().get_tour_data()['steps']
+        self.assertEqual((info['done'], info['done_text']), (False, False))
+        self.assertEqual((click['done'], click['done_text']), ('.o_form_saved', 'Saved'))
+
     def test_step_requirements(self):
         Step = self.env['dp.presenter.step']
         for values in ({'step_type': 'click'},

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20260926\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 20:00+0000\n"
-"PO-Revision-Date: 2026-12-10 20:00+0000\n"
+"POT-Creation-Date: 2026-12-11 05:36+0000\n"
+"PO-Revision-Date: 2026-12-11 05:36+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -231,6 +231,11 @@ msgid "Company"
 msgstr ""
 
 #. module: zdc_mrp_bom_struct
+#: model:mail.activity.type,summary:zdc_mrp_bom_struct.mail_activity_type_structure_incomplete
+msgid "Complete the BoM structure and confirm the order"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct
 #: model:ir.model,name:zdc_mrp_bom_struct.model_res_config_settings
 msgid "Config Settings"
 msgstr ""
@@ -295,6 +300,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_report_mrp_report_bom_structure__display_name
 #: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_move__display_name
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_rule__display_name
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_warehouse_orderpoint__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -349,7 +356,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_report_mrp_report_bom_structure__id
 #: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_res_config_settings__id
 #: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_move__id
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_rule__id
+#: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_stock_warehouse_orderpoint__id
 msgid "ID"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct
+#: model:mail.activity.type,name:zdc_mrp_bom_struct.mail_activity_type_structure_incomplete
+msgid "Incomplete BoM Structure"
 msgstr ""
 
 #. module: zdc_mrp_bom_struct
@@ -405,6 +419,11 @@ msgstr ""
 #. module: zdc_mrp_bom_struct
 #: model:ir.model,name:zdc_mrp_bom_struct.model_mrp_production
 msgid "Manufacturing Order"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct
+#: model:ir.model,name:zdc_mrp_bom_struct.model_stock_warehouse_orderpoint
+msgid "Minimum Inventory Rule"
 msgstr ""
 
 #. module: zdc_mrp_bom_struct
@@ -564,6 +583,11 @@ msgid "Stock Move"
 msgstr ""
 
 #. module: zdc_mrp_bom_struct
+#: model:ir.model,name:zdc_mrp_bom_struct.model_stock_rule
+msgid "Stock Rule"
+msgstr ""
+
+#. module: zdc_mrp_bom_struct
 #. odoo-javascript
 #: code:addons/zdc_mrp_bom_struct/static/src/xml/bom_overview.xml:0
 #: model:ir.model.fields,field_description:zdc_mrp_bom_struct.field_mrp_bom__use_structure
@@ -637,8 +661,9 @@ msgstr ""
 #. module: zdc_mrp_bom_struct
 #: model:ir.model.fields,help:zdc_mrp_bom_struct.field_stock_move__structure_id
 msgid ""
-"Structure of the BoM line this component comes from, copied when the "
-"manufacturing order is created."
+"Structure of the BoM line this component comes from. It follows the bill of "
+"materials while the manufacturing order is a draft and is kept once the "
+"order is confirmed."
 msgstr ""
 
 #. module: zdc_mrp_bom_struct
@@ -733,6 +758,15 @@ msgstr ""
 
 #. module: zdc_mrp_bom_struct
 #. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_bom.py:0
+msgid ""
+"The structure is restricted to selected products: enable \"Use Structure in "
+"BoM\" on the product \"%(product)s\" to use it in the bill of materials "
+"\"%(bom)s\"."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
 #: code:addons/zdc_mrp_bom_struct/models/mrp_structure_element.py:0
 #: code:addons/zdc_mrp_bom_struct/models/mrp_structure_product.py:0
 msgid ""
@@ -746,6 +780,15 @@ msgstr ""
 msgid ""
 "This change clears the \"Structure\" column in %s line(s) of the bill of "
 "materials."
+msgstr ""
+
+#. module: zdc_mrp_bom_struct
+#. odoo-python
+#: code:addons/zdc_mrp_bom_struct/models/mrp_production.py:0
+msgid ""
+"This order was not confirmed automatically because the structure of its bill"
+" of materials is incomplete. Fill in the \"Structure\" column of the bill of"
+" materials, then confirm the order."
 msgstr ""
 
 #. module: zdc_mrp_bom_struct
